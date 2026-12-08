@@ -25,8 +25,8 @@ project SI is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   7.3
-  -- Date      24 October 2026
+  -- Version   7.4
+  -- Date      29 November 2026
   --====================================================================
   --
   --====================================================================
@@ -52,6 +52,7 @@ project SI is
   --  C.G.    7.2  19.10.2026 -gnatyOr Style: Overriding, references
   --  C.G.    7.3  24.10.2026 -O2 (-O3: provokes problems with -gnatn
   --                          (inlining) and instantiations)
+  --  C.G.    7.4  29.11.2026 More style switches -gnaty
   --====================================================================
 
   for Source_Dirs use (".", "Rational_Arithmetics", "Dimensions");
@@ -68,11 +69,17 @@ project SI is
   end case;
 
   package Compiler is
-    for Default_Switches ("ada") use ("-gnatn",    -- inlining
-                                      "-gnato",    -- overflow
-                                      "-gnatyOr",  -- Style: Overriding, references
-                                      "-O2", "-gnat2022", "-fstack-check") &
-                                      Assertion;
+    for Default_Switches ("ada") use
+      ("-gnatn",       -- inlining
+       "-gnato",       -- overflow
+       "-gnatwf",      -- Activate warnings on unreferenced formals
+       "-gnatwJ",      -- Suppress warnings on obsolescent features
+       "-gnatwp",      -- ineffective pragma Inline
+       "-gnatyaknpr",  -- casing of attributes, keywords, entities in Standard, pragma, identifier references 
+       "-gnatyO",      -- Overriding
+       "-gnatyu",      -- unnecessary blank lines
+       "-O2", "-gnat2022") &
+      Assertion;
   end Compiler;
 
 end SI;

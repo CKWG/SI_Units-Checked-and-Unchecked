@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
 -- Copyright (C) 2002, 2003, 2005, 2006, 2011, 2018, 2020, 2021, 2025, 2026
--- Christoph Karl Walter Grein
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -51,8 +51,8 @@ package Generic_SI is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   8.4
-  -- Date      8 August 2026
+  -- Version   8.5
+  -- Date      25 November 2026
   --====================================================================
   -- Magnetic_Flux_Density is the classical name. Nowadays it's often
   -- just called Magnetic_Field.
@@ -120,6 +120,7 @@ package Generic_SI is
   --  C.G.    8.2  13.02.2026 Postcondition for Arctan and Arccot
   --  C.G.    8.3  14.03.2026 Body of SI_is_Unchecked moved to pckg body
   --  C.G.    8.4  08.08.2026 Added Min and Max
+  --  C.G.    8.5  25.11.2026 pragma Warnings
   --====================================================================
 
   type Item is private with Put_Image => Image;
@@ -261,12 +262,15 @@ package Generic_SI is
   function Arcsin (X: Dimensionless; Cycle: Item) return Item   with Post => Same_Dimension (Arcsin'Result, Cycle);
   function Arccos (X: Dimensionless             ) return Angle;
   function Arccos (X: Dimensionless; Cycle: Item) return Item   with Post => Same_Dimension (Arccos'Result, Cycle);
+  -- This is GNAT specific:
+  pragma Warnings (Off, Reason => "warning: actuals for this call may be in wrong order [-gnatw.p]");
   function Arctan (Y    : Item;
                    X    : Item := One) return Angle with Pre  => Same_Dimension (Y, X) or else raise Unit_Error;
   function Arctan (Y    : Item;
                    X    : Item := One;
                    Cycle: Item       ) return Item  with Pre  => Same_Dimension (Y, X) or else raise Unit_Error,
                                                          Post => Same_Dimension (Arctan'Result, Cycle);
+  pragma Warnings (On);
   function Arccot (X    : Item;
                    Y    : Item := One) return Angle with Pre  => Same_Dimension (X, Y) or else raise Unit_Error;
   function Arccot (X    : Item;

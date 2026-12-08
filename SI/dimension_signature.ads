@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2020 Christoph Karl Walter Grein
+-- Copyright (C) 2020, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,11 +23,6 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Source:
--- https://www.adaic.org/ada-resources/tools-libraries/
---   (see Christoph Grein's Essentials)
--- http://archive.adaic.com/tools/CKWG/Dimension/Dimension.html
---
 -- Author's email address:
 --   christ-Usch.grein@t-online.de
 ------------------------------------------------------------------------------
@@ -39,15 +34,19 @@ generic
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.0
-  -- Date      11 May 2020
+  -- Version   1.1
+  -- Date      25 November 2026
   --====================================================================
   -- Signature package for Generic_SI defining the dimension handling.
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  11.05.2020
+  --  C.G.    1.1  25.11.2026 pragma Warnings
   --====================================================================
+
+  -- This is GNAT specific:
+  pragma Warnings (Off, Reason => "warning: none of the items is referenced [-gnatwu].");
 
   type Dimension is private;
 

@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
 -- Copyright (C) 2002, 2003, 2006, 2011, 2018, 2020, 2025, 2026
--- Christoph Karl Walter Grein
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -35,8 +35,8 @@ package body Generic_SI is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   8.3
-  -- Date      8 August 2026
+  -- Version   8.4
+  -- Date      25 November 2026
   --====================================================================
   --
   --====================================================================
@@ -73,10 +73,14 @@ package body Generic_SI is
   --  C.G.    8.2  30.04.2026 Replace Symbols.Construct by Construct in
   --                          constructor function "/"
   --  C.G.    8.3  08.08.2026 Added Min and Max
+  --  C.G.    8.4  25.11.2026 pragma Warnings
   --====================================================================
 
   function SI_is_Unchecked return Boolean is
+    -- This is GNAT specific:
+    pragma Warnings (Off, Reason => "variable ""T"" is assigned but never read [-gnatwm]");
     T: Time;
+    pragma Warnings (On);
   begin
     T := 1.0*"S";
     return True;

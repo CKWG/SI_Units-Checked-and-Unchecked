@@ -1,6 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2018, 2019, 2020, 2022, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2018, 2019, 2020, 2022, 2025, 2026
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -32,8 +33,8 @@ function Evaluate (Symbol: String) return Item is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   4.6
-  -- Date      15 September 2025
+  -- Version   5.0
+  -- Date      22 October 2026
   --====================================================================
   -- Symbol index starts always with 1.
   -- This is the time killer, so try to be efficient.
@@ -50,6 +51,7 @@ function Evaluate (Symbol: String) return Item is
   --  C.G.    4.4  11.04.2025 ha added
   --  C.G.    4.5  11.08.2025 Added reason string to raise
   --  C.G.    4.6  15.09.2025 Allow µ
+  --  C.G.    5.0  22.11.2026 Bug fix: Evaluation sequence in return
   --====================================================================
 
   pragma Optimize (Time);
@@ -135,6 +137,14 @@ function Evaluate (Symbol: String) return Item is
 
 begin
 
-  return Prefix * Eval (Symbol, Prefixed => False);
+  -- The evaluation sequence is important beause Eval changes Prefix:
+  --        A        B
+  -- return Prefix * Eval (Symbol, Prefixed => False);
+  -- GNAT CE 2021:  B, A  result OK
+  -- GNAT  15.2.1:  B, A  result OK
+  -- GNAT  16.1.0:  A, B  result Fail
+  return R: Item := Eval (Symbol, Prefixed => False) do
+    R := Prefix * R;
+  end return;
 
 end Evaluate;

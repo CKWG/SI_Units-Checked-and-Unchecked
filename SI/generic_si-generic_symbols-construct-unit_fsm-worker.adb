@@ -32,8 +32,8 @@ package body Worker is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.2
-  -- Date      22 January 2026
+  -- Version   1.3
+  -- Date      17 November 2026
   --====================================================================
   -- Unit, the prefix and symbol, is created character per character;
   -- it might be correct if Read (the number of characters read from the
@@ -51,6 +51,7 @@ package body Worker is
   --  C.G.    1.0  21.08.2025 Final touch
   --  C.G.    1.1  15.09.2025 Allow µ
   --  C.G.    1.2  22.01.2026 Replace forgotten 5 by Max
+  --  C.G.    1.3  17.11.2026 Style check: reserved word Case -> case
   --====================================================================
 
   Ident: Item := One;  -- the identifier in the syntax
@@ -84,7 +85,7 @@ package body Worker is
       when 'A' .. 'Z' | 'a' .. 'z' | 'µ' => return Letter;
       when others => Length := Length - 1;  -- must not be consumed
                      return EoT;            -- forced end of unit string
-    end Case;
+    end case;
   end Next_Character;
 
   procedure Set_Denominator is
