@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -27,7 +27,7 @@
 --   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
-with Ada.Assertions, Ada.Exceptions;
+with Ada.Exceptions;
 with Ada.Text_IO;
 
 with Test_Support;
@@ -40,8 +40,8 @@ procedure Test_SI_Celsius is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.0
-  -- Date      20 October 2025
+  -- Version   2.1
+  -- Date      8 December 2026
   --====================================================================
   -- Test SI.Temperature and children, i.e. the Celsius operations.
   -- The program reads the file Test_SI_Celsius_IO.in and writes the
@@ -57,7 +57,8 @@ procedure Test_SI_Celsius is
   --                          gnat_native=15.2.1; instead use new
   --                          function SI_is_Unchecked
   --  C.G.    2.0  20.10.2025 'Image redefined
-  --====================================================================
+  --  C.G.    2.1  08.12.2026  Unused Ada.Assertions removed
+    --====================================================================
 
   Physic, Result: Ada.Text_IO.File_Type;
 
@@ -68,7 +69,6 @@ begin
 
   Test_Step (Title => "Assertions",
              Description => "Test that Assertion_Policy is Check.");
-
 
   Assert (Condition => not SI_is_Unchecked,
           Message   => "Assertion_Policy is Check",
@@ -86,7 +86,7 @@ begin
              Description => "Correct and incorrect use.");
 
   declare
-    T: Celsius := 0.0*"°C";
+    T: constant Celsius := 0.0*" C";
   begin
     Assert (Condition =>  to_Kelvin (T) = 273.15*"K",
             Message   => "Correct Celsius zero point",
@@ -99,7 +99,7 @@ begin
   declare
     T: Celsius;
   begin
-    T := 100.0*"°C ";
+    T := 100.0*" C ";
     Assert (Condition => False,
             Message   => "Wrong unit indication recognized 1",
             Only_Report_Error => False);
@@ -113,7 +113,7 @@ begin
   declare
     T: Celsius;
   begin
-    T := 100.0*"°ökjdC";
+    T := 100.0*"  kjdC";
     Assert (Condition => False,
             Message   => "Wrong unit indication recognized 2",
             Only_Report_Error => False);
@@ -132,10 +132,10 @@ begin
 
   declare
     R: constant := 0.1;
-    T: constant Celsius := R*"°C";
+    T: constant Celsius := R*" C";
     I: constant String  := T'Image;
   begin
-    Assert (Condition => I = Float'Image (R) & "°C",
+    Assert (Condition => I = Float'Image (R) & " C",
             Message   => "Correct Image " & I,
             Only_Report_Error => False);
     Assert (Condition => Value (I) = T,
@@ -149,7 +149,7 @@ begin
   declare
     T: Celsius;
   begin
-    T := Value ("   13#4.a12#E-3°C   ");
+    T := Value ("   13#4.a12#E-3 C   ");
     Assert (Condition => True,
             Message   => "Value accepts based literal",
             Only_Report_Error => False);
@@ -162,7 +162,7 @@ begin
              Description => "Check that exceptions are raised.");
 
   begin                                         -- qualification needed either here
-    Assert (Condition => Value ("   4.12°xC   ") = Celsius'(4.12*"°C") and False,
+    Assert (Condition => Value ("   4.12 xC   ") = Celsius'(4.12*" C") and False,
             Message   => "Value raises exception with wrong unit",
             Only_Report_Error => False);
   exception
@@ -173,7 +173,7 @@ begin
   end;
 
   begin               -- qualification needed of there
-    Assert (Condition => Celsius'(Value ("   4.12°C  x ")) = 4.12*"°C" and False,
+    Assert (Condition => Celsius'(Value ("   4.12 C  x ")) = 4.12*" C" and False,
             Message   => "Value raises exception with trailing nonblank",
             Only_Report_Error => False);
   exception
@@ -260,24 +260,24 @@ begin
 
     Put_Line ('"' & S & '"');
 
-    Put (S (7 .. 25), 1815.0*"°C");
+    Put (S (7 .. 25), 1815.0*" C");
     Put_Line ('"' & S & '"');
     Get (S, C, L);
     Assert (Condition => L = 25,
             Message   => "Last as expected",
             Only_Report_Error => False);
-    Assert (Condition => C = 1815.0*"°C",
+    Assert (Condition => C = 1815.0*" C",
             Message   => "Read what Written",
             Only_Report_Error => False);
 
     S (27) := 'X';
-    Put (S (7 .. 25), 1983.0*"°C");
+    Put (S (7 .. 25), 1983.0*" C");
     Put_Line ('"' & S & '"');
     Get (S, C, L);
     Assert (Condition => L = 25,
             Message   => "Spurious character not read",
             Only_Report_Error => False);
-    Assert (Condition => C = 1983.0*"°C",
+    Assert (Condition => C = 1983.0*" C",
             Message   => "Read new value",
             Only_Report_Error => False);
 
@@ -298,7 +298,7 @@ begin
 
     Put_Line ('"' & S & '"');
 
-    Put (S (7 .. 25), 1995.0*"°C", Exp => 0);
+    Put (S (7 .. 25), 1995.0*" C", Exp => 0);
     Put_Line ('"' & S & '"');
     Get (S, C, L);
 

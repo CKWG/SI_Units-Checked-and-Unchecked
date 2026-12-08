@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2006, 2020 Christoph Karl Walter Grein
+-- Copyright (C) 2006, 2020, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,8 +23,7 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Author's homepage and email address:
---   http://home.T-Online.de/home/Christ-Usch.Grein/
+-- Author's email address:
 --   Christ-Usch.Grein@T-Online.de
 ------------------------------------------------------------------------------
 
@@ -44,8 +43,8 @@ procedure Test_Rational_Text_IO is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.0
-  -- Date      24 July 2020
+  -- Version   2.1
+  -- Date      21 November 2026
   --====================================================================
   -- Test the text input output facility.
   -- The program reads the file Test_Rational_Text_IO.in and writes the
@@ -56,6 +55,7 @@ procedure Test_Rational_Text_IO is
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  02.02.2006
   --  C.G.    2.0  24.07.2020 Compare expected and actual output
+  --  C.G.    2.1  21.11.2026 Style check: reserved word When -> when
   --====================================================================
 
   Rat_in, Rat_out: File_Type;
@@ -106,7 +106,7 @@ begin
               Only_Report_Error => False);
     end loop;
   exception
-    When End_Error => null;
+    when End_Error => null;
   end;
 
   Close  (Rat_in);

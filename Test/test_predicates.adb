@@ -27,8 +27,8 @@
 --   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
-with Ada.Assertions, Ada.Exceptions;
-use  Ada.Assertions, Ada.Exceptions;
+with Ada.Exceptions;
+use  Ada.Exceptions;
 
 with SI;
 use  SI;
@@ -40,8 +40,8 @@ procedure Test_Predicates is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.1
-  -- Date      19 October 2026
+  -- Version   1.2
+  -- Date      22 November 2026
   --====================================================================
   -- This test shows that even subtypes with identical dimension can
   -- raise Unit_Error with different subtype-specific messages.
@@ -52,6 +52,7 @@ procedure Test_Predicates is
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  21.03.2026
   --  C.G.    1.1  19.10.2026 Test output improved
+  --  C.G.    1.2  22.11.2026 Unused Ada.Assertions removed
   --====================================================================
 
   ------------------------------------------------------------------------------
@@ -62,8 +63,9 @@ procedure Test_Predicates is
   -- over the time, the doubt that it will work with more complex tpyes like
   -- SI.Item is obvious.
   -- Contrary to the expectations above:
-  --  * GNAT CE 2021 passes Step 2, fails  Step 3; passes Step 4.
-  --  * GNAT  15.2.1 fails  Step 2, passes Step 3; passes Step 4.
+  --  * GNAT CE 2021 passes Step 2, fails  Step 3; passes Step 4
+  --  * GNAT  15.2.1 fails  Step 2, passes Step 3; passes Step 4
+  --  * GNAT  16.1.0 fails  Step 2, passes Step 3; passes Step 4
   -- Since Step 2 does not affect the SI library, the bug has not been reported
   -- to Bugzilla.
 
@@ -129,7 +131,6 @@ procedure Test_Predicates is
         Assert (Condition => True,
                 Message   => "Dimensionless: Assignment with wrong unit m",
                 Only_Report_Error => False);
-        Put_Line (Exception_Name (E) & " => " & Exception_Message (E));
         Put_Line (Exception_Name (E) & " => " & Exception_Message (E));
         Assert (Condition => Exception_Name (E) = "SI.UNIT_ERROR",
                 Message   => "Exception as expected in assignment",
@@ -244,17 +245,3 @@ begin  --=======================================================================
   Test_Result;
 
 end Test_Predicates;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
