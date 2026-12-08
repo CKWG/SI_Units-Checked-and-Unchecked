@@ -39,8 +39,8 @@ procedure Precision is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.0
-  -- Date      28 April 2026
+  -- Version   1.1
+  -- Date      25 November 2026
   --====================================================================
   -- This test shows that at least 15 digits should be used for good
   -- precision.
@@ -58,6 +58,7 @@ procedure Precision is
   -- History
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  28.04.2026
+  --  C.G.    1.1  25.11.2026 pragma Warnings
   --====================================================================
 
   -- From Gnat package Standard
@@ -85,9 +86,14 @@ procedure Precision is
 
   package body World is separate;
 
+  -- This is GNAT specific:
+  pragma Warnings (Off, Reason => "warning: in instantiation at generic_si.adb [-gnatwp] ," &
+                                           "in instantiation cannot inline ""*"", ""/"" "   &
+                                           "(nested package instantiation)");
   package World_06 is new World (Float_06);
   package World_15 is new World (Float_15);
   package World_18 is new World (Float_18);
+  pragma Warnings (On);
 
 begin
 

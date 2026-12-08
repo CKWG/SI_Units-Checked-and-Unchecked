@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2006, 2018 Christoph Karl Walter Grein
+-- Copyright (C) 2006, 2018, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,8 +23,7 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Author's homepage and email address:
---   http://home.T-Online.de/home/Christ-Usch.Grein/
+-- Author's email address:
 --   Christ-Usch.Grein@T-Online.de
 ------------------------------------------------------------------------------
 
@@ -39,14 +38,14 @@ procedure Polar_Vectors is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   3.0
-  -- Date      3 August 2018
+  -- Version   3.1
+  -- Date      24 November 2026
   --====================================================================
   -- Test the polar vector operations.
   -- A vector moves on the surface of a sphere from the north pole to
   -- the south pole along the negative x-axis. This is done twice, once
   -- shifted a bit to positive y (longitude near +Pi), once to negative
-  -- y (longutude near -Pi).
+  -- y (longitude near -Pi).
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
@@ -54,17 +53,18 @@ procedure Polar_Vectors is
   --  C.G.    2.0  16.02.2006 New definition of Polar vectors
   --  C.G.    2.1  28.03.2006 Adapted to new Generic_Vector_Space
   --  C.G.    3.0  03.08.2018 Unit strings
+  --  C.G.    3.1  24.11.2026 Style: Correct bad casing; Text constant
   --====================================================================
 
   Eps: constant Float := 0.00001;
 
-  R: array (integer range <>) of Proto_Vector :=  -- When normalized:
+  R: array (Integer range <>) of Proto_Vector :=  -- When normalized:
       (-2 => (-Eps, Eps/2.0,  1.0),               -- north pole (appr.)
        -1 => (-0.5, Eps/2.0,  0.5),               -- northern hemisphere
         0 => (-1.0, Eps/2.0,  0.0),               -- equator
         1 => (-0.5, Eps/2.0, -0.5),               -- southern hemisphere
         2 => (-Eps, Eps/2.0, -1.0));              -- south pole (approx.)
-  Text: array (R'Range) of String (1 .. 21) :=
+  Text: constant array (R'Range) of String (1 .. 21) :=
     (-2 => "  north pole         ",
      -1 => "  northern hemisphere",
       0 => "  equator            ",
