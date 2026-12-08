@@ -40,8 +40,8 @@ procedure Test_SI_Text_IO_Table is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.2
-  -- Date      28 September 2026
+  -- Version   1.3
+  -- Date      23 November 2026
   --====================================================================
   -- Test the IO package for Get with Width > 0.
   -- Read the in files and compare the out files with the expected ones.
@@ -58,6 +58,7 @@ procedure Test_SI_Text_IO_Table is
   --  C.G.    1.0  08.05.2026
   --  C.G.    1.1  03.06.2026 Test improved, Table_KO (4) is new
   --  C.G.    1.2  28.09.2026 Added test for dimensionless
+  --  C.G.    1.3  23.11.2026 Removed redundant renaming
   --====================================================================
 
   type Table_Entry is record
@@ -113,7 +114,6 @@ procedure Test_SI_Text_IO_Table is
   procedure Compare (Expectation: in Table) is
     Line_R: String (1 .. 33);
     Last_R: Natural;
-    procedure Put_Line (Item: String) renames Test_Support.Put_Line;
   begin
     for Line_E of Expectation loop
       Get_Line (Result, Line_R, Last_R);

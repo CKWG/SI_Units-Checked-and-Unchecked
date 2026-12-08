@@ -42,8 +42,8 @@ procedure Test_SI_Text_IO_Put is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   5.1
-  -- Date      11 May 2026
+  -- Version   5.2
+  -- Date      22 November 2026
   --====================================================================
   -- The Fore, Aft, Exp format modifiers apply unchanged to the numeric
   -- value only, so no test is neede.
@@ -68,6 +68,7 @@ procedure Test_SI_Text_IO_Put is
   --                          function SI_is_Unchecked
   --  C.G.    5.0  05.05.2026 New profile for Put to file
   --  C.G.    5.1  11.05.2026 Plug hole in dimension check (Dim => " ")
+  --  C.G.    5.2  22.11.2026 Style check: reserved word When -> when
   --====================================================================
 
   package A renames Ada.Text_IO;
@@ -197,7 +198,7 @@ begin
               Only_Report_Error => True);
     end loop;
   exception
-    When A.End_Error => null;
+    when A.End_Error => null;
   end;
 
   A.Close  (Physic);
