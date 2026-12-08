@@ -14,7 +14,9 @@ Units (meter `"m"`, second `"s"`, Newton `"N"`, etc. together wirh optional pref
 The method comes in two variants, checked and unchecked, selected with a generic parameter:
 
 - *Checked*: Physical items carry with them their current dimension, so that all assignments and expressions are checked with respect to correct dimensions.
-- *Unchecked*: This variant has the exact same specification, but physical items only carry their numerical values, dimensions are stripped.
+- *Unchecked*: This variant has the exact same specification, but physical items only carry their numerical values, dimensions are replaced by null records.
+
+*Measurements* with GNAT 16.1.0 indicate a 40% increase of execution time for the unchecked variant (dimension indication stripped) against the pure numeric version (only floating point, no null records for dimensions).
 
 License GPL 3 with GNAT modification.
 
@@ -22,6 +24,12 @@ For a more detailed introduction, see file SI.html.
 There is a complete user interface documentation included in a separate directory about which units are supported, what is the unit string syntax etc.
 
 [Also see the author's [Ada Magica](https://www.ada-deutschland.de/sites/default/files/AdaTourCD/AdaTourCD2004/Ada%20Magica/Contents.html) and [Ada introductory course](https://www.ada-deutschland.de/sites/default/files/AdaKursGrein/Ada-Kurs-Course.html) at [Ada Deutschland](https://www.ada-deutschland.de/).]
+
+**Interim update; Dec 8, 2026**<br>
+**Important bug fix:** An expression evaluation sequence dependend bug has been fixed. GNAT 15.2.1 and GNAT 16.1.0 use different evaluation sequences for expressions consisting of several parts with the effect that unit prefixes were ignored: for instance the prefix centi in 1.0*"cm" was ignored.<br>
+**Recommended compilers:** GNAT 16.1.0 and newer. (There is no information available about compilers of other vendors.)
+Use of GNAT 15.2.1 is discouraged because of an inlining problem.<br>
+**Miscellaneous:** Lots of minor code fixes (no bugs), mostly style.
 
 **Release 2.0.1; Oct 25, 2026**<br>
 1. The previous `SI.Text_IO.Get` operation with parameter `Width/= 0` was not very plausible.
