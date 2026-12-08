@@ -16,7 +16,7 @@ The method comes in two variants, checked and unchecked, selected with a generic
 - *Checked*: Physical items carry with them their current dimension, so that all assignments and expressions are checked with respect to correct dimensions.
 - *Unchecked*: This variant has the exact same specification, but physical items only carry their numerical values, dimensions are replaced by null records.
 
-*Measurements* with GNAT 16.1.0 indicate a 40% increase of execution time for the unchecked variant (dimension indication stripped) against the pure numeric version (only floating point, no null records for dimensions).
+*Measurements* with GNAT 16.1.0 indicate a 40% increase of execution time for the *Unchecked* variant (dimension indication uses a null record) against the pure *Numeric* version (only floating point, no null record for dimensions).
 
 License GPL 3 with GNAT modification.
 
