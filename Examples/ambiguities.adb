@@ -1,6 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2004, 2006, 2012, 2018 Christoph Karl Walter Grein
+-- Copyright (C) 2002, 2004, 2006, 2012, 2018, 2026
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,8 +24,7 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Author's homepage and email address:
---   http://www.christ-usch-grein.homepage.t-online.de/
+-- Author's hemail address:
 --   Christ-Usch.Grein@T-Online.de
 ------------------------------------------------------------------------------
 
@@ -38,8 +38,8 @@ procedure Ambiguities is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.3
-  -- Date      1 October 2006
+  -- Version   1.4
+  -- Date      8 December 2026
   --====================================================================
   -- Show ambiguities that would arise if inner and cross products were
   -- operators.
@@ -50,6 +50,7 @@ procedure Ambiguities is
   --  C.G.    1.1  30.03.2004 Adapt to new interface
   --  C.G.    1.2  28.03.2006 Adapted to new Generic_Vector_Space
   --  C.G.    1.3  01.10.2018 Output rearranged
+  --  C.G.    1.4  08.12.2026 Read assigned variable "I"
   --====================================================================
 
   V1: constant Vector := (1.0, 2.0, 3.0) * One;
@@ -78,10 +79,10 @@ begin
     -- V: Vector;
   begin
     I := V1 * V2 * V3;
-    Put_Line ("Operators are evaluated left to right   I:= V1 * V2 * V3;");
-    Put_Line ("  Result is an item                      cross |    | inner");
+    Put_Line ("Operators are evaluated left to right   I := V1 * V2 * V3;");
+    Put_Line ("  Result is an item                       cross |    | inner");
     Put_Line ("Operators are evaluated left to right: " &
-              Boolean'Image (V1 * V2 * V3 = Inner (Cross (V1, V2), V3)));  -- True
+              Boolean'Image (I = Inner (Cross (V1, V2), V3)));  -- True
     -- V := V1 * V2 * V3;
     -- >>>          ^ ambiguous expression
     -- V := (V1 * V2) * V3;

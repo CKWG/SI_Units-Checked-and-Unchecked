@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2006, 2018, 2020, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2006, 2018, 2020, 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,16 +23,10 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Source:
--- https://www.adaic.org/ada-resources/tools-libraries/
---   (see Christoph Grein's Essentials)
--- http://archive.adaic.com/tools/CKWG/Dimension/Dimension.html
---
 -- Author's email address:
 --   christ-Usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
-with Ada.Strings.Fixed;
 with Ada.Text_IO;
 with Ada.Exceptions;
 
@@ -46,8 +40,8 @@ procedure Application is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   4.0
-  -- Date      12 April 2025
+  -- Version   4.1
+  -- Date      23 November 2026
   --====================================================================
   -- Sample program using either the checked or the unchecked variant.
   --
@@ -61,7 +55,8 @@ procedure Application is
   --  C.G.    3.0  05.08.2018 Unit strings
   --  C.G.    3.1  29.02.2020 Improved
   --  C.G.    3.2  15.05.2020 Output improved
-  --  C.G.    4.0  12.04.2020 Now Unit_Error raised, was Assertion_Error
+  --  C.G.    4.0  12.04.2025 Now Unit_Error raised, was Assertion_Error
+  --  C.G.    4.1  23.11.2026 Remove unused Ada.Strings.Fixed
   --====================================================================
 
   function Schottky_Langmuir (Volt: Voltage; Distance: Length) return Current_Density is
