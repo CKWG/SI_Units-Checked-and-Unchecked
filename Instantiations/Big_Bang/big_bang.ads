@@ -33,20 +33,26 @@ package Big_Bang is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.0
-  -- Date      3 May 2026
+  -- Version   1.1
+  -- Date      25 November 2026
   --====================================================================
   -- Alternative instantiation.
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  03.05.2026
+  --  C.G.    1.1  25.11.2026 pragma Warnings
   --====================================================================
 
   -- From Gnat package Standard
   type Float_18 is digits 18 range -16#0.FFFF_FFFF_FFFF_FFFF#E4096 .. 16#0.FFFF_FFFF_FFFF_FFFF#E4096;
   for  Float_18'Size use 128;
 
+  -- This is GNAT specific:
+  pragma Warnings (Off, Reason => "warning: in instantiation at generic_si.adb [-gnatwp] ," &
+                                           "in instantiation at generic_universe.ads "      &
+                                           "in instantiation cannot inline ""*"", ""/"" "   &
+                                           "(nested package instantiation)");
   package Universe is new Generic_Universe (Float_18);
 
 end Big_Bang;
