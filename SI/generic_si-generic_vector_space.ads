@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2004, 2006, 2018, 2020, 2021, 2025
+-- Copyright (C) 2002, 2004, 2006, 2018, 2020, 2021, 2025, 2026
 --               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
@@ -38,8 +38,8 @@ package Generic_SI.Generic_Vector_Space is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   8.1
-  -- Date      23 October 2025
+  -- Version   8.2
+  -- Date      23 November 2026
   --====================================================================
   -- This is not a linear algebraics package. All elements of a vector
   -- and a matrix must have the same dimension lest Unit_Error be
@@ -87,8 +87,11 @@ package Generic_SI.Generic_Vector_Space is
   --  C.G.    7.2  28.05.2021 Work-around for [T521-020 public] removed
   --  C.G.    7.3  14.10.2021 Predicate_Failure for subtypes
   --  C.G.    8.0  18.04.2025 Preconditions replace check in body
-  --  C.G.    8.1  23.04.2025 Real_Arrays renamed inside package to
+  --  C.G.    8.1  23.10.2025 Real_Arrays renamed inside package to
   --                          enable use of name by clients of package
+  --  C.G.    8.2  23.11.2026 Work-around for Bugzilla 122161 removed
+  --                          (uno not directly visible); remnant of
+  --                          [T520-013 public] and [T526-002 public]
   --====================================================================
 
   package Real_Arrays renames Instance;  -- make name visible for clients
@@ -268,10 +271,10 @@ private
     Value: Proto_Vector;
   end record;
 
-  U1: constant Vector := (Dimensions.uno, P1);  -- don't know why uno is not directly visible
-  U2: constant Vector := (Dimensions.uno, P2);
-  U3: constant Vector := (Dimensions.uno, P3);
-  Null_Vector: constant Vector  := (Dimensions.uno, Null_Proto_Vector);
+  U1: constant Vector := (uno, P1);
+  U2: constant Vector := (uno, P2);
+  U3: constant Vector := (uno, P3);
+  Null_Vector: constant Vector  := (uno, Null_Proto_Vector);
   Unit_Vector: constant Vectors := (U1, U2, U3);
 
   type Polar is record
@@ -285,7 +288,7 @@ private
     Value: Proto_Matrix;
   end record;
 
-  Null_Matrix: constant Matrix := (Dimensions.uno, Null_Proto_Matrix);  -- uno is not directly visible:
-  Unity      : constant Matrix := (Dimensions.uno, Proto_Unity);        -- Bugzilla 122161
+  Null_Matrix: constant Matrix := (uno, Null_Proto_Matrix);
+  Unity      : constant Matrix := (uno, Proto_Unity);
 
 end Generic_SI.Generic_Vector_Space;

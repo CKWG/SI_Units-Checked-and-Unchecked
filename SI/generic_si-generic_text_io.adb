@@ -34,8 +34,8 @@ package body Generic_SI.Generic_Text_IO is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   9.4
-  -- Date      28 September 2026
+  -- Version   9.5
+  -- Date      17 November 2026
   --====================================================================
   --
   --====================================================================
@@ -74,6 +74,7 @@ package body Generic_SI.Generic_Text_IO is
   --  C.G.    9.2  10.06.2026 A tiny bit of simplification
   --  C.G.    9.3  15.06.2026 Comment out unused function Valid_Modifier
   --  C.G.    9.4  28.09.2026 Bug fix in Get (Width): early EoL
+  --  C.G.    9.5  17.11.2026 Start declared constant
   --====================================================================
 
   use Real_Text_IO;
@@ -161,7 +162,7 @@ package body Generic_SI.Generic_Text_IO is
       -- the missing unit part leads to Data_Error.
       Early_EoL:
       declare
-        Start: Positive_Count := Col (File);
+        Start: constant Positive_Count := Col (File);
       begin
         -- Value
         Get (File, Num, Width);
