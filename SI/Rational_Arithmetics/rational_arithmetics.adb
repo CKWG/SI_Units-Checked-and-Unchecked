@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2005, 2006, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2002, 2005, 2006, 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -33,8 +33,8 @@ package body Rational_Arithmetics is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   4.0
-  -- Date      16 October 2025
+  -- Version   4.1
+  -- Date      18 November 2026
   --====================================================================
   -- Because we've made some operators abstract, we've to use some type
   -- conversions to obtain the needed operations. They will not produce
@@ -52,6 +52,7 @@ package body Rational_Arithmetics is
   --  C.G.    2.2  01.02.2006 Bug fix in Value
   --  C.G.    3.0  27.02.2006 pragma Pure: Put Image and Value in child
   --  C.G.    4.0  16.10.2025 'Image and Value again here
+  --  C.G.    4.1  18.11.2026 Removed impossible condition (Denom = 0)
   --====================================================================
 
   function Value (X: String) return Rational renames Unformatted_IO.Value;
@@ -77,9 +78,7 @@ package body Rational_Arithmetics is
 
   function Reduce (X: Rational) return Rational is
   begin
-    if X.Denominator = 0 then
-      raise Constraint_Error;
-    elsif X.Numerator = 0 then
+    if X.Numerator = 0 then
       return (0, 1);
     end if;
     declare

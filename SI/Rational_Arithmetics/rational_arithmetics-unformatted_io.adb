@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2006, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2006, 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -33,8 +33,8 @@ package body Rational_Arithmetics.Unformatted_IO is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.0
-  -- Date      16 October 2025
+  -- Version   2.1
+  -- Date      18 November 2026
   --====================================================================
   --
   --====================================================================
@@ -42,6 +42,7 @@ package body Rational_Arithmetics.Unformatted_IO is
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  27.02.2006
   --  C.G.    2.0  16.10.2025 Renamed from Strings (was bad name)
+  --  C.G.    2.1  18.11.2026 S declared constant
   --====================================================================
 
   function Image (X: Rational) return String is
@@ -59,8 +60,8 @@ package body Rational_Arithmetics.Unformatted_IO is
     use Ada.Strings;
     Y: String renames Fixed.Trim (X, Side => Both);
     -- Append '/' so that it is always found:
-    S: Natural := Fixed.Index (Y & '/', "/");
-    N: constant Whole:= Whole'Value (Y (Y'First .. S-1));
+    S: constant Natural := Fixed.Index (Y & '/', "/");
+    N: constant Whole   := Whole'Value (Y (Y'First .. S-1));
     D: Positive_Whole;
   begin
     if Y (S-1) = ' ' then  -- blank before /
