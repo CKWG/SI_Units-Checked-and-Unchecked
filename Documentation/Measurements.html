@@ -17,6 +17,7 @@
                        only assertion effect
       1.5  24.01.2026  Final measurement interpretation
       1.6  23.09.2026  Correct HTML bugs
+      2.0  05.12.2026  GNAT 16.1.0 results
 //-->
 </head>
 
@@ -45,7 +46,7 @@ representative.
 <ul>
 <li>Dmitry Kazakov's <a href="https://www.dmitry-kazakov.de/ada/units.htm">Units of Measurement for Ada</a></li>
 <li><a href="https://gcc.gnu.org/onlinedocs/gnat_ugn.pdf">AdaCore's language extension</a>
-    (see chapter 6.5) of which I gave a (meanwhile outdated) assessment here:
+    (see GNAT User's Guide chapter 6.5) of which I gave a (meanwhile outdated) assessment here:
     <a href="http://archive.adaic.com/tools/CKWG/Dimension/Physical_units_with_GNAT_GPL_2013-AUJ35.1.pdf">
     Physical units with GNAT</a> (I do not know if there has been any progress,
     I have never used it myself &ndash; but note: <i>This is not Ada standard</i>
@@ -64,14 +65,8 @@ transformations but need much more time.</p>
 <ul>
 <li>GNAT CE 2021 on Windows 8.1 with an old and slow machine,</li>
 <li>GNAT CE 2021 on Windows 11 with a brandnew fast machine;</li>
+<li>GNAT &nbsp; 16.1.0 &nbsp; released 2026.</li>
 </ul>
-
-<p>Unfortunately, there is a <b>bug in GNAT 15.2.1</b> (reported 05.11.2025,
-Bugzilla 122574): <b>The switch -gnatn for inlining prevents linking because
-it produces unresolved references.</b>
-Inlining function calls is essential for this library &ndash; without it,
-execution time literally explodes.
-The correction is expected in the next GNAT generation 16.</p>
 
 <p>Loops are used with one million repetitions.</p>
 
@@ -174,13 +169,54 @@ corresponds to the switch <code>-gnata</code>.</p>
 <font color="#CA7D0C">slow vs. fast machine</font>, you see a speed-up with
 the new fast machne by a factor of <font color="#CA7D0C">about 5.5</font>,
 whereas the relative time differences remain approximately the same
-<font color="#0000F0">between 6 and 7</font>.</p>
+<font color="#0000F0">between 6&nbsp;and&nbsp;7</font>.</p>
+
+<p>In contrast, GNAT 16.1.0, which stems from the FSF compiler line, shows
+the expected behaviour &ndash; only a minimal difference between the
+different assertion policies, but the price is a heavy slowdown factor of
+13 with respect to GNAT CE 2021.</p>
+
+<!-- ============= Assertion Effect 16.1.0 ============= -->
+<table align="center">
+
+<caption><b>GNAT 16.1.0 Windows 11</b><br/>
+&nbsp;</caption>
+
+<colgroup>
+<col width=" 70"/>
+<col width="110"/>
+<col width=" 50"/>
+</colgroup>
+
+<tr>
+<th>Assertion</th>
+<th>Absolute</th>
+<th>Relative</th>
+</tr>
+
+<tr>
+<th>Ignore</th>
+<td>0.037261300 s</td>
+<td>1.00</td>
+</tr>
+
+<tr>
+<th>Check</th>
+<td>0.040960000 s</td>
+<td>
+1.10</td>
+</tr>
+
+</table>
+<!-- =========== Assertion Effect 16.1.0 End =========== -->
+
+<p>This is quite astonishing since GNAT 15.2.1 shows the same assertion effect as GNAT&nbsp;CE&nbsp;2021 (in remarkably reduced execution time):</p>
 
 <!-- ============= Assertion Effect 15.2.1 opt ============ -->
 <table align="center">
 
 <caption><b>GNAT 15.2.1 Windows 11</b><br/>
-(-O3, no Inline)<br/>&nbsp;</caption>
+(no Inline)<br/>&nbsp;</caption>
 
 <colgroup>
 <col width=" 70"/>
@@ -209,16 +245,15 @@ whereas the relative time differences remain approximately the same
 </table>
 <!-- =========== Assertion Effect 15.2.1 opt End ========== -->
 
-<p>There is a minimal speed-up of about <font color="#983D10">1.5</font>
-in comparison to GNAT CE 2021, but a remarkable reduction in the
-<font color="#0000F0">assertion effect</font>.</p>
+<p>I have no explanation for these facts.
+However, because this compiler version cannot do inline expansion
+together with optimization, the use of this compiler is deprecated.
+Its performance of the Schottky Langmuir equation is a real disaster
+and not shown here!</p>
 
-<p>However, because of the bug with inlining mentioned above, the use of
-this compiler is deprecated.
-Its performance of the Schottky Langmuir equation is a real disaster!</p>
-
-<p>In the measurements below, please take into account the
-distortion.</p>
+<p>In view of these comparisons, please treat the measurement results
+below with a degree of scepticism and <b>do carry out your own
+measurements on your own project</b>.</p>
 
 <hr width="100%"/>
 
@@ -242,12 +277,12 @@ do not normally occur in formulas.
 Thus in the <b>stringless</b> version, the parameter unit
 initialization is taken out of the loop.</p>
 
-<p>Last, the <b>optimized</b> version also precomputes the constant
-part outside the loop.
+<p>Last, the <b>optimized</b> version additionally precomputes the
+constant part of the equation outside the loop.
 This is what an optimizing compiler will do (in the nude version),
 but cannot here because of the dimension components.
-(Do not confuse the optimized equation with the -O3 optimized
-executable.)</p>
+(Do not confuse the optimized equation with the -O2 optimized
+executable; compiler optimization is always on.)</p>
 
 <ul>
 <li><b>Dressed:</b> complete evaluation inside loop</li>
@@ -255,7 +290,6 @@ executable.)</p>
 <li><b>Optimized:</b> constant part precomputed outside loop</li>
 <li><b>Nude:</b> pure numerics</li>
 </ul>
-
 
 <p>These four versions (for details, see the program <code>measure.adb</code>
 in directory <code>Examples</code>) are computed once with unit checking
@@ -490,19 +524,156 @@ in use; important are the relative speed values only.)</p>
 <!-- ======================== Checked End ====================== -->
 <!-- =============== Schottky Langmuir CE 11 End =============== -->
 
+<br/>
+
+<!-- ================= Schottky Langmuir 16.1.0 ================ -->
+<!-- ========================= Unchecked ======================= -->
+<table align="center">
+
+<caption><b>GNAT 16.1.0 Windows 11</b><br/>&nbsp;</caption>
+
+<colgroup>
+<col width=" 70"/>
+<col width="110"/>
+<col width=" 60"/>
+<col width=" 50"/>
+<col width=" 50"/>
+</colgroup>
+
+<tr>
+<th><font color="#00B050">Unchecked</font></th>
+<th>Absolute</th>
+<th colspan="3">Relative</th>
+</tr>
+
+<tr>
+<th><font color="#00B050">Nude</font></th>
+<td><font color="#0000F0">0.037261300 s</font></td>
+<td><font color="#00B050">1.0</font></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<th><font color="#00B050">Optimized</font></th>
+<td>0.051298200 s</td>
+<td><font color="#00B050"><span style='background:yellow;mso-highlight:yellow'>1.4</span></font></td>
+<td>1.0</td>
+<td></td>
+</tr>
+
+<tr>
+<th>Stringless</th>
+<td>0.067871400 s</td>
+<td>1.8</td>
+<td>1.3</td>
+<td><font color="#F00000">1.0</font></td>
+</tr>
+
+<tr>
+<th>Dressed</th>
+<td>0.165731100 s</td>
+<td>4.4</td>
+<td>3.2</td>
+<td><font color="#F00000">2.4</font></td>
+</tr>
+
+</table>
+<!-- ======================= Unchecked End ===================== -->
+
+<br/>
+
+<!-- ========================== Checked ======================== -->
+<table align="center">
+
+<colgroup>
+<col width=" 70"/>
+<col width="110"/>
+<col width=" 60"/>
+<col width=" 50"/>
+<col width=" 50"/>
+</colgroup>
+
+<tr>
+<th><font color="#CA7D0C">Checked</font></th>
+<th>Absolute</th>
+<th colspan="3">Relative</th>
+</tr>
+
+<tr>
+<th><font color="#CA7D0C">Nude</font></th>
+<td><font color="#0000F0">0.040960000 s</font></td>
+<td><font color="#CA7D0C">1.0</font></td>
+<td></td>
+<td></td>
+</tr>
+
+<tr>
+<th><font color="#CA7D0C">Optimized</font></th>
+<td>0.940698500 s</td>
+<td><font color="#CA7D0C">23.0</font></td>
+<td>1.0</td>
+<td></td>
+</tr>
+
+<tr>
+<th>Stringless</th>
+<td>1.109659999 s</td>
+<td>27.1</td>
+<td>1.2</td>
+<td><font color="#F00000">1.0</font></td>
+</tr>
+
+<tr>
+<th>Dressed</th>
+<td>1.328004000 s</td>
+<td>32.4</td>
+<td>1.4</td>
+<td><font color="#F00000">1.2</font></td>
+</tr>
+
+</table>
+<!-- ======================== Checked End ====================== -->
+<!-- =============== Schottky Langmuir 16.1.0 End ============== -->
+
+<h5 align="center">Comparing Nude and Optimized</h5>
+
 <p>The relative factor between <i>Nude</i> and <i>Optimized</i> is
-approximately independent of the machine,
+approximately <b>independent of the machine</b>,
 <font color="#00B050">11 resp. 12 in the unchecked version</font> versus
 <font color="#CA7D0C">54 resp. 48 in the checked variant</font>,
-so switching off the dimension check is quite effective: about
-<font color="#CA7D0C">50</font> to <font color="#00B050">10</font>
-compared with the nude equation.
-A slow unit testing is tolerable.
-You have to decide by your own measurements whether
-<font color="#00B050">the residue of 10 in the Unchecked case</font>
-is tolerable for your application.
-<font color="#00B050">These figures are in effect the most
-interesting ones</font>.</p>
+but it <b>depends heavily on the compiler</b>:
+<font color="#00B050">1.4 in the unchecked version</font> versus
+<font color="#CA7D0C">23 in the checked variant</font>,
+a tremendous compiler improvement.</p>
+
+<p>So switching off the dimension check is very effective:</p>
+
+<p>With the <b>old compiler</b>, the checked version is about a factor
+<font color="#CA7D0C">50</font> slower than the pure numeric (the nude) one;
+for the unchecked version, a factor of <font color="#00B050">10</font>
+remains.
+With the <b>new compiler</b>, you gain a lot.
+The unchecked version is only <font color="#00B050">40 %</font> slower
+than the pure numeric, the checked version is slower by a factor of
+still <font color="#CA7D0C">23</font>.</p>
+
+<p>Slow unit and integration testing is tolerable.
+You really do not care how much slower the code is as long as you intend
+to switch off the dimensions for the release.
+On the other hand, if you do not have strict timing requirements for
+realtime performance, you can just keep the dimensions in the final code.</p>
+
+<p><b>You have to decide</b> by your own measurements whether
+<font color="#00B050">the residue of 
+<span style='background:yellow;mso-highlight:yellow'>40 %</span>
+performance time increase in the
+unchecked version</font> is tolerable for your application.
+If not, you have to do without dimension checking.
+<font color="#0000F0">These figures are in effect the most interesting and
+important ones</font>.</p>
+
+<h5 align="center">Comparing Unchecked and Checked for Unit string evaluation</h5>
 
 <p>Comparing the <i>stringless</i> and the <i>dressed</i> execution times,
 you can see that the <font color="#F00000">unit string evaluation</font>
@@ -625,12 +796,68 @@ left.</p>
 </table>
 <!-- =============== Schottky Langmuir CE 11 End =============== -->
 
+<br/>
+
+<!-- ================== Schottky Langmuir 16.1.0 =============== -->
+<table align="center">
+
+<caption><b>GNAT 16.1.0 Windows 11</b><br/>&nbsp;</caption>
+
+<colgroup>
+<col width=" 70"/>
+<col width="110"/>
+<col width=" 40"/>
+<col width="120"/>
+<col width=" 45"/>
+<col width="120"/>
+<col width=" 45"/>
+<col width="120"/>
+<col width=" 45"/>
+</colgroup>
+
+<tr>
+<th></th>
+<th colspan="2">Nude</th>
+<th colspan="2">Optimized</th>
+<th colspan="2">Stringless</th>
+<th colspan="2">Dressed</th>
+</tr>
+
+<tr>
+<th>Unchecked</th>
+<td><font color="#0000F0">0.037261300 s</font></td>
+<td><font color="#0000F0">1.00</font></td>
+<td>0.051298200 s</td>
+<td>1.00</td>
+<td>0.067871400 s</td>
+<td>1.00</td>
+<td>0.165731100 s</td>
+<td>1.00</td>
+</tr>
+
+<tr>
+<th>  Checked</th>
+<td><font color="#0000F0">0.040960000 s</font></td>
+<td><font color="#0000F0">1.10</font></td>
+<td>0.940698500 s</td>
+<td>18.34</td>
+<td>1.109659999 s</td>
+<td>16.35</td>
+<td>1.328004000 s</td>
+<td>8.01</td>
+</tr>
+
+</table>
+<!-- =============== Schottky Langmuir 16.1.0 End ============== -->
 <!-- ================== Unchecked v. Checked End =============== -->
 
-<p>Last the <i>unchecked versus checked</i> equations.
-(The <i>Nude</i> column is the same as above.)
-You again can see the big effect of suppressing the dimension
-checking.</p>
+<p>Comparing the <i>unchecked versus checked</i> equations
+(the <i>Nude</i> column is the same as above) across the four
+different program versions, you again can see the big effect of
+suppressing dimension checking.
+What is peculiar: The consistently higher absolute execution
+times of the newer compiler, combined with a significant reduction
+in the relative values.</p>
 
 <hr width="100%"/>
 
@@ -638,7 +865,7 @@ checking.</p>
 
 <h3 align="center"><a name="MxQu">Matrices and Quaternions</a></h3>
 
-<p>As expected, quaternion rotation is much slower to matrix rotation,
+<p>As expected, quaternion rotation is much slower than matrix rotation,
 and even more so in the checked version.</p>  
 
 <!-- ============= Matrix vs. Quaternion ============ -->
@@ -786,6 +1013,82 @@ and even more so in the checked version.</p>
 <td>5.7</td>
 <td>0.489615400 s</td>
 <td>9.1</td>
+</tr>
+
+</table>
+<!-- =========== Matrix vs. Quaternion End ========== -->
+
+<br/>
+
+<!-- ============= Matrix vs. Quaternion ============ -->
+<table align="center">
+
+<caption><b>GNAT 16.1.0 Windows 11</b><br/>&nbsp;</caption>
+
+<colgroup>
+<col width=" 70"/>
+<col width="120"/>
+<col width=" 40"/>
+<col width="120"/>
+<col width=" 40"/>
+</colgroup>
+
+<tr>
+<th></th>
+<th colspan="2">Matrix</th>
+<th colspan="2">Quaternion</th>
+</tr>
+
+<tr>
+<th>Unchecked</th>
+<td>0.041827200 s</td>
+<td>1.0</td>
+<td>0.208262400 s</td>
+<td>1.0</td>
+</tr>
+
+<tr>
+<th>Checked</th>
+<td>0.049152800 s</td>
+<td>1.2</td>
+<td>0.463215199 s</td>
+<td>2.2</td>
+</tr>
+
+</table>
+
+<br/>
+
+<table align="center">
+
+<colgroup>
+<col width=" 70"/>
+<col width="120"/>
+<col width=" 40"/>
+<col width="120"/>
+<col width=" 40"/>
+</colgroup>
+
+<tr>
+<th></th>
+<th colspan="2">Unchecked</th>
+<th colspan="2">Checked</th>
+</tr>
+
+<tr>
+<th>Matrix</th>
+<td>0.041827200 s</td>  <!-- mu -->
+<td>1.0</td>
+<td>0.049152800 s</td>  <!-- mc -->
+<td>1.0</td>
+</tr>
+
+<tr>
+<th>Quaternion</th>
+<td>0.208262400 s</td>
+<td>5.0</td>
+<td>0.463215199 s</td>
+<td>9.4</td>
 </tr>
 
 </table>
