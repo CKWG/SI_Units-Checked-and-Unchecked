@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2006, 2018, 2020, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2006, 2018, 2020, 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -30,12 +30,16 @@
 with Generic_SI;
 with Elementary_Functions, Actual_Dimensions;
 
+-- This is GNAT specific:
+pragma Warnings (Off, Reason => "in instantiation at generic_si.adb:273 [-gnatwp]; "             &
+                                "cannot inline ""*"" (nested package instantiation) [-gnatwp]. " &
+                                "Same for generic_si.adb:287 cannot inline ""/"".");
 package SI is new Generic_SI (Float, Elementary_Functions, Actual_Dimensions);
 
 --====================================================================
 -- Author    Christoph Grein
--- Version   4.0
--- Date      23 October 2025
+-- Version   4.1
+-- Date      25 November 2026
 --====================================================================
 --
 --====================================================================
@@ -45,4 +49,5 @@ package SI is new Generic_SI (Float, Elementary_Functions, Actual_Dimensions);
 --  C.G.    2.0  05.08.2018 Unit strings
 --  C.G.    3.0  11.05.2020 Dimensions generic parameter
 --  C.G.    4.0  23.10.2025 Elementary_Functions generic parameter
+--  C.G.    4.1  25.11.2026 pragma Warnings
 --====================================================================
