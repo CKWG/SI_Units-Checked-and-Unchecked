@@ -1,6 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2006, 2008, 2018, 2020 Christoph Karl Walter Grein
+-- Copyright (C) 2002, 2006, 2008, 2018, 2020, 2026
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,8 +24,7 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Author's homepage and email address:
---   http://www.christ-usch-grein.homepage.t-online.de/
+-- Author's email address:
 --   Christ-Usch.Grein@T-Online.de
 ------------------------------------------------------------------------------
 
@@ -38,8 +38,8 @@ procedure Vector_Algebra is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.1
-  -- Date      24 February 2020
+  -- Version   2.2
+  -- Date      24 November 2026
   --====================================================================
   -- Vector algebra: Force on a charge in an electomagnetic field.
   --====================================================================
@@ -51,14 +51,15 @@ procedure Vector_Algebra is
   --                          do no longer exist
   --  C.G.    2.0  03.08.2018 Unit strings
   --  C.G.    2.1  24.02.2020 Use the new vector subtypes
+  --  C.G.    2.2  24.11.2026 Make constants constant
   --====================================================================
 
-  Q: Charge := 1.0*"C";
+  Q: constant Charge := 1.0*"C";
 
-  E: Electric_Field_Vector := 3.0 * "V/m" * Unit_Vector (1);  -- some
-  B: Magnetic_Field_Vector := 1.0 * "T" * U2;                 --   ways to
-  V: Velocity              := P2 * (2.0 * "m/s");             --     construct
-  F: Force_Vector;                                            --       vectors
+  E: constant Electric_Field_Vector := 3.0 * "V/m" * Unit_Vector (1);  -- some
+  B: constant Magnetic_Field_Vector := 1.0 * "T" * U2;                 --   ways to
+  V: constant Velocity              := P2 * (2.0 * "m/s");             --     construct
+  F: Force_Vector;                                                     --       vectors
 
 begin
 

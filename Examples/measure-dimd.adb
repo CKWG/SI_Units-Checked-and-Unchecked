@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -36,14 +36,15 @@ package body Dimd is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.0
-  -- Date      15 June 2025
-  --====================================================================
+  -- Version   1.1
+  -- Date      27 November 2026
+ --====================================================================
   -- The dimensioned version.
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  15.06.2025 Made separate
+  --  C.G.    1.1  27.11.2026 pragma Warnings
   --====================================================================
 
   use SI.Nat;
@@ -71,6 +72,9 @@ package body Dimd is
   RotatorQ: constant Quaternion := Rotation (Yaw, Pitch, Roll);
   InvRotQ : constant Quaternion := Inv (RotatorQ);
   Original: constant Vector     := (400.0, 300.0, 200.0) * One;
+
+  -- GNAT specific:
+  pragma Warnings (Off, Reason => "warning: variable ""Rotated"" is assigned but never read [-gnatwm]");
 
   procedure Matrix_Rotate is
     Rotated: Vector;

@@ -42,8 +42,8 @@ procedure Measure is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   5.1
-  -- Date      17 October 2026
+  -- Version   5.2
+  -- Date      27 November 2026
   --====================================================================
   -- Measurements of relative speeds.
   -- Schottky-Langmuir; Matrix and Quaternion rotations.
@@ -61,6 +61,8 @@ procedure Measure is
   --  C.G.    4.0  04.10.2021 Measurement improved
   --  C.G.    5.0  15.06.2025 Reworked for Preconditions
   --  C.G.    5.1  17.10.2026 Loop names added
+  --  C.G.    5.2  27.11.2026 Correct silly expression for Dist;
+  --                          pragma Warnings
   --====================================================================
 
   package Duration_Text_IO is new Ada.Text_IO.Fixed_IO (Duration);
@@ -84,7 +86,7 @@ procedure Measure is
   end Dimd;
   package body Dimd is separate;
 
-  type Repetitions is range 1 .. 1_000_000;
+  type Repetitions is range 0 .. 1_000_000 - 1;
 
   Nude_Start, Nude_End,
   Opti_Start, Opti_End,
@@ -96,18 +98,19 @@ procedure Measure is
 
   function Safety return String is  -- Checked or Unchecked variant?
     use SI;
-    X: Length;
   begin
-    X := 1.0*"s";
-    return " Unchecked";
-  exception
-    when others =>
-      return "  Checked ";
+    case SI_is_Unchecked is
+      when False => return "  Checked ";
+      when True  => return " Unchecked";
+    end case;
   end Safety;
 
 begin
 
   -- Schottky Langmuir
+
+  -- GNAT specific:
+  pragma Warnings (Off, Reason => "warning: variable ""J"" is assigned but never read [-gnatwm]");
 
   Naked:
   declare
@@ -118,7 +121,7 @@ begin
       -- Volt: constant Voltage := 50.0 * "daV";
       -- Dist: constant Length  := 20.0 * "cm";
       J := Nude.Schottky_Langmuir (50.0E+1 * (1.0 + Float (R) * 1.0E-6),
-                                   20.0E-2 * (1.0 - Float (R) * 1.0E-6));
+                                   20.0E-2 * (1.0 - Float (R) * 0.5E-6));
     end loop;
     Nude_End := Clock;
   end Naked;
@@ -133,7 +136,7 @@ begin
     Opti_Start := Clock;
     for R in Repetitions loop
       J := Dimd.Schottky_Langmuir_Opt (Volt * (1.0 + Float (R) * 1.0E-6),
-                                       Dist * (1.0 - Float (R) * 1.0E-6));
+                                       Dist * (1.0 - Float (R) * 0.5E-6));
     end loop;
     Opti_End := Clock;
   end Optimized;
@@ -148,7 +151,7 @@ begin
     Strl_Start := Clock;
     for R in Repetitions loop
       J := Dimd.Schottky_Langmuir (Volt * (1.0 + Float (R) * 1.0E-6),
-                                   Dist * (1.0 - Float (R) * 1.0E-6));
+                                   Dist * (1.0 - Float (R) * 0.5E-6));
     end loop;
     Strl_End := Clock;
   end Stringless;
@@ -161,10 +164,12 @@ begin
     Drsd_Start := Clock;
     for R in Repetitions loop
       J := Dimd.Schottky_Langmuir (50.0 * "daV" * (1.0 + Float (R) * 1.0E-6),
-                                   20.0 * "cm"  * (1.0 - Float (R) * 1.0E-6));
+                                   20.0 * "cm"  * (1.0 - Float (R) * 0.5E-6));
     end loop;
     Drsd_End := Clock;
   end Dressed;
+
+  pragma Warnings (On);
 
   -- Evaluation
 
@@ -195,7 +200,6 @@ begin
     Dimd.Matrix_Rotate;
   end loop;
   Matr_End := Clock;
-
 
   Quat_Start := Clock;
   for I in Repetitions loop
