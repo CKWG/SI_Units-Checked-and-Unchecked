@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2020, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2020, 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -39,8 +39,8 @@ package Fake_Dimensions is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.1
-  -- Date      13 April 2025
+  -- Version   2.2
+  -- Date      29 November 2026
   --====================================================================
   -- This is the package to use for instantiation of Generic_SI when
   -- dimention checking is not intended.
@@ -48,6 +48,7 @@ package Fake_Dimensions is
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
+  --  C.G.    2.2  29.11.2026 pragma Warnings
   --  C.G.    2.1  13.04.2025 Replace pragma Inline by aspect
   --  C.G.    2.0  06.04.2025 Replace +0 by constant; hide in private
   --  C.G.    1.0  11.05.2020
@@ -65,11 +66,14 @@ package Fake_Dimensions is
   function cd  return Dimension is (uno) with Inline;
   function mol return Dimension is (uno) with Inline;
 
+  -- This is GNAT specific:
+  pragma Warnings (Off, Reason => "warning: none of the formal parameters is referenced [-gnatwf].");
   function "*" (Left, Right: Dimension) return Dimension is (uno) with Inline;
   function "/" (Left, Right: Dimension) return Dimension is (uno) with Inline;
 
   function "**" (Base: Dimension; Exponent: Whole   ) return Dimension is (uno) with Inline;
   function "**" (Base: Dimension; Exponent: Rational) return Dimension is (uno) with Inline;
+  pragma Warnings (On);
 
   -- Access to the components
 
