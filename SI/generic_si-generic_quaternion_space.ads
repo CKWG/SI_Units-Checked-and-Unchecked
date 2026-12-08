@@ -1,7 +1,8 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
 -- Copyright (C) 2004 Chris Holmes
--- Copyright (C) 2004, 2006, 2018, 2020, 2025 Christoph Grein
+-- Copyright (C) 2004, 2006, 2018, 2020, 2025, 2026
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -36,14 +37,14 @@ generic
 
   with package Real_Arrays is new Ada.Numerics.Generic_Real_Arrays  (Generic_SI.Real);
   with package Vectors     is new Generic_SI  .Generic_Vector_Space (Real_Arrays);
-  use Real_Arrays, Vectors;
+  use Vectors;
 
 package Generic_SI.Generic_Quaternion_Space is
 
   --====================================================================
   -- Authors   Chris Holmes, Christoph Grein
-  -- Version   6.0
-  -- Date      16 April 2025
+  -- Version   6.1
+  -- Date      22 November 2026
   --====================================================================
   -- Quaternions form a non-commutative field.
   --
@@ -83,7 +84,7 @@ package Generic_SI.Generic_Quaternion_Space is
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
-  --  C.H     1.0  18.03.2004 Baseline
+  --  C.H.    1.0  18.03.2004 Baseline
   --  C.G.    2.0  26.03.2004 Reimplemented with vectors
   --  C.G.    2.1  21.04.2004 Mixed adding operations
   --  C.G.    2.2  23.04.2004 Made private to force consistent dimension
@@ -94,6 +95,7 @@ package Generic_SI.Generic_Quaternion_Space is
   --  C.G.    4.0  04.08.2018 Unit strings
   --  C.G.    5.0  14.05.2020 Dimensions generic parameter
   --  C.G.    6.0  16.04.2025 Preconditions replace check in body
+  --  C.G.    6.1  22.11.2026 Remove use clause for Real_Arrays
   --====================================================================
 
   type Quaternion is private;
