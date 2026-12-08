@@ -39,6 +39,7 @@
       7.3  09.09.2026  More precision for input from files and strings;
                        target link to Default Representation, example for it
       7.4  25.09.2026  Correct HTML errors
+      7.5  30.11.2026  Clarify which symbols may use prefixes
 //-->
 </head>
 
@@ -173,9 +174,9 @@ rules.</p>
 <code>'A'..'Z'</code> or <code>'a'..'z'</code> or is <code>'&micro;'</code>.<br/>
 The <code>si_identifier</code> must be interpretable as <code>[prefix] symbol</code>.</p>
 
-<p><code>prefix</code> and <code>symbol</code> are as defined in SI
-(case sensitive); <code>'u'</code> may be used for micro instead of
-<code>'&micro;'</code>;
+<p><code>prefix</code> and <code>symbol</code> are as defined in
+<i>The International System of Units (SI)</i> (case sensitive);
+ <code>'u'</code> may be used for micro instead of <code>'&micro;'</code>;
 <code>&quot;Ohm&quot;</code> is used for <code>'&Omega;'</code>.</p>
 
 <p>The <b>complete list of symbols and prefixes</b> can be found in
@@ -186,8 +187,8 @@ package body Generic_SI.Generic_Symbols.</p>
 The International System of Units (SI)</a>
 published by the <i>Bureau International des Poids et Mesures</i>.
 Of the non-SI units listed in that document, only hectare (ha), minute (min),
-hour (h), liter (l, L), and electronvolt (eV) are currently allowed; of these,
-only the last three may take prefixes.</p>
+hour (h), liter (l, L), and electronvolt (eV) are currently allowed in this
+SI library; of these, only the last three symbols may take prefixes.</p>
 
 <p>Note: &quot;ha&quot; (100*(10*m)<sup>2</sup> = (100*m)<sup>2</sup> = 10_000*m<sup>2</sup>)
 is a special case; it is composed of the prefix &quot;hecto&quot; and the unit &quot;are&quot;
@@ -201,15 +202,15 @@ prefixes are allowed and neither e.g. &quot;ka&quot; nor the alleged 1*km<sup>2<
 
 <pre>  <b>internal item                    external item</b>
     4.2*&quot;m*s**(-1)&quot;                  4.2*m*s**(-1)
-    1.0 * &quot;km/h&quot;                     1.0*km/h
-    1.0 /&quot;ks&quot;                        1.0/ks
+    1.0 * &quot;km/h&quot;                     1.0*km/h         -- <i>note the difference</i>
+    1.0 /&quot;ks&quot;                        1.0/ks           -- <i>  in spacing</i>
     1.0*&quot;N/cm**2&quot;                    1.0*N/cm**2
     1.0/&quot;mol*s&quot;                      1.0/(mol*s)      -- <i>note the difference in parentheses</i>
     1.0/&quot;(mol*s)&quot;                                     -- <i>illegal</i>
     6.674_2E-11*&quot;m**3/(kg*s**2)&quot;     6.674_2E-11*m**3/(kg*s**2)  -- <i>gravitational constant</i>
     1.0 * &quot;W&quot;                        1.0*W s          -- <i>legal (reading will stop after W, see syntax above)</i>
     1.0*&quot;&quot;                           1.0              -- <i>dimension 1</i>
-    1.0                                               -- <i>illegal (a value, not an item)</i>
+    1.0                                               -- <i>illegal (a value, not an item; see below)</i>
     1.0/  &quot;km &quot;;                                      -- <i>illegal (space in string)</i>
     1.0*&quot;km&quot;/&quot;h&quot;                                      -- <i>illegal (no units on items),</i>
                                                       -- <i>an expression is needed 1.0*&quot;km&quot;/(1.0*&quot;h&quot;)</i>
@@ -217,9 +218,9 @@ prefixes are allowed and neither e.g. &quot;ka&quot; nor the alleged 1*km<sup>2<
     1.0*&quot;m/s**2*kg&quot;                  1.0*m/s**2*kg    -- <i>illegal (misleading), would be 1.0*m*kg/s**2</i>
     1.0*&quot;m/(s**2/kg)&quot;                1.0*m/(s**2/kg)  -- <i>illegal (no / in divisor)</i></pre>
 
-<p>Note: Whether 1.0 is read as the pure number or a dimensionless item depends
-on the IO package used: For the former, use Ada.Text_IO, for the latter
-SI.Text_IO.</p>
+<p>Note: Whether 1.0 is read as a value (pure number) or a dimensionless item
+depends on the IO package used: For the former, use <i>Ada.Text_IO</i>, for the
+latter <i>SI.Text_IO</i>.</p>
 
 <h4><a name="def">Default Representation</a></h4>
 
