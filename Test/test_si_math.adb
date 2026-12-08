@@ -40,8 +40,8 @@ procedure Test_SI_Math is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.5
-  -- Date      23 February 2026
+  -- Version   2.6
+  -- Date      22 November 2026
   --====================================================================
   -- Test correct dimenioning of the mathematical functions.
   -- Note: The test cannot be run with the unchecked version since
@@ -60,6 +60,7 @@ procedure Test_SI_Math is
   --                          function SI_is_Unchecked
   --  C.G.    2.4  13.02.2026 Added test for Tan and Arctan
   --  C.G.    2.5  23.02.2026 Added test Tan, Cot and Inverses in degree
+  --  C.G.    2.6  22.11.2026 Made constants constant
   --====================================================================
 
 begin
@@ -86,9 +87,9 @@ begin
              Description => "Exponent whole, rational, real");
 
   declare
-    R: Float := 4.0;      R2: Float := R**2;
-    N: Item  := 4.0*One;  N2: Item  := N**2;
-    T: Time  := 4.0*"s";  T2: Item  := T**2;
+    R: constant Float := 4.0;      R2: constant Float := R**2;
+    N: constant Item  := 4.0*One;  N2: constant Item  := N**2;
+    T: constant Time  := 4.0*"s";  T2: constant Item  := T**2;
   begin
     Assert (Condition => R2 = 16.0,
             Message   => "Real Square",
@@ -103,9 +104,9 @@ begin
   New_Line;
 
   declare
-    R: Float := 4.0;      RR: Float := R**(3/2);
-    N: Item  := 4.0*"";   NR: Item  := N**(3/2);
-    T: Time  := 4.0*"s";  TR: Item  := T**(3/2);
+    R: constant Float := 4.0;      RR: constant Float := R**(3/2);
+    N: constant Item  := 4.0*"";   NR: constant Item  := N**(3/2);
+    T: constant Time  := 4.0*"s";  TR: constant Item  := T**(3/2);
   begin
     Assert (Condition => RR = 4.0,
             Message   => "Real Rat (3/2=1)",
@@ -120,7 +121,7 @@ begin
   New_Line;
 
   declare
-    N: Item  := 4.0*"";  NR: Item := N**2.0;
+    N: constant Item := 4.0*"";  NR: constant Item := N**2.0;
   begin
     Assert (Condition => NR = 16.0*"",
             Message   => "Real square of dimensionless number",
@@ -129,7 +130,7 @@ begin
   New_Line;
 
   declare
-    T: Time  := 4.0*"s";
+    T: constant Time := 4.0*"s";
   begin
     Assert (Condition => T**2.0 = 16.0*One and False,
             Message   => "Real square of Time",
@@ -143,11 +144,10 @@ begin
   New_Line;
 
   declare
-    T : Time := 4.0*"s";
-    T0: Time := 1.0*"s";
+    T: constant Time := 4.0*"s";  T0: constant Time := 1.0*"s";
   begin
   --Assert (Condition => (T/T0)**2.0 = 16.0,   should this be included in SI
-  --        Message   => "Number Real",
+  --        Message   => "Number Real",        (dimensionless = real): NO!
   --        Only_Report_Error => False);
     Assert (Condition => (T/T0)**2.0 = 16.0*"",
             Message   => "Dimensionless fraction real square",

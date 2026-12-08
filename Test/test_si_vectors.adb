@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -27,9 +27,6 @@
 --   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
-with Elementary_Functions;
-use  Elementary_Functions;
-
 with SI.VS;
 use  SI.VS, SI;
 
@@ -40,8 +37,8 @@ procedure Test_SI_Vectors is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   1.0
-  -- Date      23 October 2025
+  -- Version   1.1
+  -- Date      22 November 2026
   --====================================================================
   -- Test D = V * T, D and V vectors.
   -- More tests in directory Examples.
@@ -49,6 +46,7 @@ procedure Test_SI_Vectors is
   -- History
   -- Author Version   Date    Reason for change
   --  C.G.    1.0  23.10.2025
+  --  C.G.    1.1  22.11.2026 Remove unused Elementary_Functions
   --====================================================================
 
   N: constant Vector := Normalize ((1.0, 1.0, 1.0));

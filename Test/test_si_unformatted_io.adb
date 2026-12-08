@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2018, 2019, 2020, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2018, 2019, 2020, 2025, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -27,7 +27,6 @@
 --   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
-with Ada.Assertions;
 with Ada.Exceptions;
 with Ada.Strings.Fixed;
 
@@ -41,8 +40,8 @@ procedure Test_SI_Unformatted_IO is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   4.0
-  -- Date      20 October 2025
+  -- Version   4.1
+  -- Date      22 November 2026
   --====================================================================
   -- Test the 'Image attribute and the Value function.
   -- (Only a few simple tests. More extensive tests are performed in
@@ -61,6 +60,7 @@ procedure Test_SI_Unformatted_IO is
   --                          gnat_native=15.2.1; instead use new
   --                          function SI_is_Unchecked
   --  C.G.    4.0  20.10.2025 Renamed from Test_SI_Strings, use 'Image
+  --  C.G.    4.1  22.11.2025 Unused Ada.Assertions removed
   --====================================================================
 
   procedure Test_Image_Value (Legal_Image: String; Expected: Item) is

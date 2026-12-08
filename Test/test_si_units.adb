@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2006, 2008, 2018, 2020, 2022, 2025
+-- Copyright (C) 2002, 2006, 2008, 2018, 2020, 2022, 2025, 2026
 -- Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
@@ -41,8 +41,8 @@ procedure Test_SI_Units is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   6.0
-  -- Date      16 October 2025
+  -- Version   6.1
+  -- Date      21 November 2026
   --====================================================================
   -- Test that all derived symbols are correctly defined.
   -- Test that various incorrect symbols are deteced.
@@ -71,6 +71,7 @@ procedure Test_SI_Units is
   --  C.G.    5.2  10.09.2025 Use new function SI_is_Unchecked
   --  C.G.    5.3  15.09.2025 Allow µ
   --  C.G.    6.0  16.10.2025 'Image redefined
+  --  C.G.    6.1  21.11.2026 Correct [-gnatyu] complaint
   --====================================================================
 
   procedure Test_Prefix is
@@ -345,17 +346,3 @@ begin
   Test_Result;
 
 end Test_SI_Units;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
