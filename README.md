@@ -6,14 +6,14 @@ Units (meter `"m"`, second `"s"`, Newton `"N"`, etc. together wirh optional pref
 
 `  V: Speed  := 5.0*"km/h";  -- unit indication is ...`<br>
 `  T: Time   := 30.0*"s";    -- ... case sensitive: "S" is Siemens`<br>
-`  D: Length := V * T;       -- dimension "m"`<br>
+`  D: Length := V * T;       -- dimension Length, internal unit "m"`<br>
 `  Put (D, Dim => "dam");    -- output with any prefix, here decameter: 4.2*dam (no string quotes)`<br>
 `  Put (D, Dim => "Km");     -- raises Illegal_Unit, wrong case 'K'`<br>
 `  Put (V, Dim => "dam");    -- raises Unit_Error, not dimension Speed`
 
 The method comes in two variants, checked and unchecked, selected with a generic parameter:
 
-- *Checked*: Physical items carry with them their current dimension, so that all assignments and expressions are checked with respect to correct dimensions.
+- *Checked*: Physical items carry with them aside with their value (floating point) their current dimension (a record), so that all assignments and expressions are checked with respect to correct dimensions.
 - *Unchecked*: This variant has the exact same specification, but physical items only carry their numerical values, dimensions are replaced by null records.
 
 *Measurements* with GNAT 16.1.0 indicate a 40% increase of execution time for the *Unchecked* variant (dimension indication uses a null record) against the pure *Numeric* version (only floating point, no null record for dimensions).
@@ -26,7 +26,7 @@ There is a complete user interface documentation included in a separate director
 [Also see the author's [Ada Magica](https://www.ada-deutschland.de/sites/default/files/AdaTourCD/AdaTourCD2004/Ada%20Magica/Contents.html) and [Ada introductory course](https://www.ada-deutschland.de/sites/default/files/AdaKursGrein/Ada-Kurs-Course.html) at [Ada Deutschland](https://www.ada-deutschland.de/).]
 
 **Interim update; Dec 8, 2026**<br>
-**Important bug fix:** An expression evaluation sequence dependend bug has been fixed. GNAT 15.2.1 and GNAT 16.1.0 use different evaluation sequences for expressions consisting of several parts with the effect that unit prefixes were ignored: for instance the prefix centi in 1.0*"cm" was ignored.<br>
+**Important bug fix:** An expression evaluation sequence dependend bug has been fixed. GNAT 15.2.1 and GNAT 16.1.0 use different evaluation sequences for expressions consisting of several parts with the effect that unit prefixes were ignored with the newer compiler: for instance the prefix centi in 1.0*"cm" was ignored.<br>
 **Recommended compilers:** GNAT 16.1.0 and newer. (There is no information available about compilers of other vendors.)
 Use of GNAT 15.2.1 is discouraged because of an inlining problem.<br>
 **Miscellaneous:** Lots of minor code fixes (no bugs), mostly style.
