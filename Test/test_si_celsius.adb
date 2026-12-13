@@ -86,7 +86,7 @@ begin
              Description => "Correct and incorrect use.");
 
   declare
-    T: constant Celsius := 0.0*" C";
+    T: constant Celsius := 0.0*"°C";
   begin
     Assert (Condition =>  to_Kelvin (T) = 273.15*"K",
             Message   => "Correct Celsius zero point",
@@ -99,7 +99,7 @@ begin
   declare
     T: Celsius;
   begin
-    T := 100.0*" C ";
+    T := 100.0*"°C ";
     Assert (Condition => False,
             Message   => "Wrong unit indication recognized 1",
             Only_Report_Error => False);
@@ -113,7 +113,7 @@ begin
   declare
     T: Celsius;
   begin
-    T := 100.0*"  kjdC";
+    T := 100.0*"°kjdC";
     Assert (Condition => False,
             Message   => "Wrong unit indication recognized 2",
             Only_Report_Error => False);
@@ -132,10 +132,10 @@ begin
 
   declare
     R: constant := 0.1;
-    T: constant Celsius := R*" C";
+    T: constant Celsius := R*"°C";
     I: constant String  := T'Image;
   begin
-    Assert (Condition => I = Float'Image (R) & " C",
+    Assert (Condition => I = Float'Image (R) & "°C",
             Message   => "Correct Image " & I,
             Only_Report_Error => False);
     Assert (Condition => Value (I) = T,
@@ -149,7 +149,7 @@ begin
   declare
     T: Celsius;
   begin
-    T := Value ("   13#4.a12#E-3 C   ");
+    T := Value ("   13#4.a12#E-3°C   ");
     Assert (Condition => True,
             Message   => "Value accepts based literal",
             Only_Report_Error => False);
@@ -162,7 +162,7 @@ begin
              Description => "Check that exceptions are raised.");
 
   begin                                         -- qualification needed either here
-    Assert (Condition => Value ("   4.12 xC   ") = Celsius'(4.12*" C") and False,
+    Assert (Condition => Value ("   4.12°xC   ") = Celsius'(4.12*"°C") and False,
             Message   => "Value raises exception with wrong unit",
             Only_Report_Error => False);
   exception
@@ -173,7 +173,7 @@ begin
   end;
 
   begin               -- qualification needed of there
-    Assert (Condition => Celsius'(Value ("   4.12 C  x ")) = 4.12*" C" and False,
+    Assert (Condition => Celsius'(Value ("   4.12°C  x ")) = 4.12*"°C" and False,
             Message   => "Value raises exception with trailing nonblank",
             Only_Report_Error => False);
   exception
@@ -260,24 +260,24 @@ begin
 
     Put_Line ('"' & S & '"');
 
-    Put (S (7 .. 25), 1815.0*" C");
+    Put (S (7 .. 25), 1815.0*"°C");
     Put_Line ('"' & S & '"');
     Get (S, C, L);
     Assert (Condition => L = 25,
             Message   => "Last as expected",
             Only_Report_Error => False);
-    Assert (Condition => C = 1815.0*" C",
+    Assert (Condition => C = 1815.0*"°C",
             Message   => "Read what Written",
             Only_Report_Error => False);
 
     S (27) := 'X';
-    Put (S (7 .. 25), 1983.0*" C");
+    Put (S (7 .. 25), 1983.0*"°C");
     Put_Line ('"' & S & '"');
     Get (S, C, L);
     Assert (Condition => L = 25,
             Message   => "Spurious character not read",
             Only_Report_Error => False);
-    Assert (Condition => C = 1983.0*" C",
+    Assert (Condition => C = 1983.0*"°C",
             Message   => "Read new value",
             Only_Report_Error => False);
 
@@ -298,7 +298,7 @@ begin
 
     Put_Line ('"' & S & '"');
 
-    Put (S (7 .. 25), 1995.0*" C", Exp => 0);
+    Put (S (7 .. 25), 1995.0*"°C", Exp => 0);
     Put_Line ('"' & S & '"');
     Get (S, C, L);
 
