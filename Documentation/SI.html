@@ -49,6 +49,7 @@
       7.8  09.09.2026  Pitfall examples need explanation; further improvements
       7.9  23.09.2026  Correct HTML bugs
       7.10 29.09.2026  Correct typo; 8.0**(1/3) = 8.0**0 = 1.0
+      7.11 13.12.2026  Pitfall Pi/2.0*"rad"
 //-->
 
 <script language="JavaScript" type="text/javascript">
@@ -520,14 +521,23 @@ in <code>&quot; 1.00000E+01&quot;</code> <font color="#FF0000">in the unchecked 
 (see <a href="#Value">Value Construction</a>); a unit is everyting inside the quotes
 (see <a href="SI-Text_IO.html#Unit">SI.Text_IO.Unit Syntax</a>):</p>
 
-<pre><span>   5.0*<font color="#FF1DE4">&quot;</font>m<font color="#FF1DE4">&quot;</font>
-   5.0*<font color="#FF1DE4">&quot;</font>m**3<font color="#FF1DE4">&quot;</font>
-  42.0*<font color="#FF1DE4">&quot;</font>km/h<font color="#FF1DE4">&quot;</font></span></pre>
+<pre><span>     5.0*<font color="#FF1DE4">&quot;</font>m<font color="#FF1DE4">&quot;</font>
+    25.0*<font color="#FF1DE4">&quot;</font>m**3<font color="#FF1DE4">&quot;</font>
+    42.0*<font color="#FF1DE4">&quot;</font>km/h<font color="#FF1DE4">&quot;</font></span></pre>
 
 <p>Thus the following is illegal, there are no such operators:</p>
 
 <pre><span>   5.0*<font color="#FF1DE4">&quot;</font>m<font color="#FF1DE4">&quot;</font><font color="#FF0000">**</font>3
   42.0*<font color="#FF1DE4">&quot;</font>km<font color="#FF1DE4">&quot;</font><font color="#FF0000">/</font><font color="#FF1DE4">&quot;</font>h<font color="#FF1DE4">&quot;</font></span></pre>
+
+<p>Note: The left hand side below is legal and unaesthetic but correct syntax and cannot be prevented.
+It should be written as the right hand side.
+It is semantically not the same as the third form, but since <code>&quot;rad&quot;</code> is technically
+equal to <code>&quot;&quot;</code>, it does not matter for this unit.
+Beware of any other unit!</p>
+
+<pre><span>  Pi/ 2.0*<font color="#FF1DE4">&quot;</font>rad<font color="#FF1DE4">&quot;</font> = (Pi/2.0)*<font color="#FF1DE4">&quot;</font>rad<font color="#FF1DE4">&quot;</font>
+  Pi/(2.0*<font color="#FF1DE4">&quot;</font>rad<font color="#FF1DE4">&quot;)</font></span></pre>
 
 <p>An exponentiation of an item must involve both parts together:</p>
 
