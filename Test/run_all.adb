@@ -41,6 +41,7 @@ with Test_SI_Text_IO_Strings,
      Test_SI_Text_IO_Get,
      Test_SI_Text_IO_Table,
      Test_SI_Text_IO_Put;
+with Test_SI_Float_vs_Dimensionless;
 
 with Test_Support;
 use  Test_Support;
@@ -49,8 +50,8 @@ procedure Run_All is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   2.3
-  -- Date      9 May 2026
+  -- Version   2.4
+  -- Date      13 December 2026
   --====================================================================
   -- Run all tests and display the global result.
   --====================================================================
@@ -64,6 +65,7 @@ procedure Run_All is
   --  C.G.    2.3  09.05.2026 Test_SI_Text_IO_Table new,
   --                          Test_SI_Text_IO_File renamed to
   --                          Test_SI_Text_IO_Get
+  --  C.G.    2.4  13.12.2026 Test_SI_Float_vs_Dimensionless new
   --====================================================================
 
 begin
@@ -88,6 +90,8 @@ begin
   Test_SI_Text_IO_Get;
   Test_SI_Text_IO_Table;
   Test_SI_Text_IO_Put;
+
+  Test_SI_Float_vs_Dimensionless;
 
   Global_Result;
 
