@@ -25,11 +25,11 @@ There is a complete user interface documentation included in a separate director
 
 [Also see the author's [Ada Magica](https://www.ada-deutschland.de/sites/default/files/AdaTourCD/AdaTourCD2004/Ada%20Magica/Contents.html) and [Ada introductory course](https://www.ada-deutschland.de/sites/default/files/AdaKursGrein/Ada-Kurs-Course.html) at [Ada Deutschland](https://www.ada-deutschland.de/).]
 
-**Interim update; Dec 8, 2026**<br>
-**Important bug fix:** An expression evaluation sequence dependend bug has been fixed. GNAT 15.2.1 and GNAT 16.1.0 use different evaluation sequences for expressions consisting of several parts with the effect that unit prefixes were ignored with the newer compiler: for instance the prefix centi in 1.0*"cm" was ignored.<br>
+**Interim update; Dec 14, 2026**<br>
+**Important bug fix:** An expression evaluation sequence dependent bug has been fixed. GNAT 15.2.1 and GNAT 16.1.0 use different evaluation sequences for expressions consisting of several parts with the effect that unit prefixes were ignored with the newer compiler: for instance the prefix centi in 1.0*"cm" was ignored.<br>
 **Recommended compilers:** GNAT 16.1.0 and newer. (There is no information available about compilers of other vendors.)
 Use of GNAT 15.2.1 is discouraged because of an inlining problem.<br>
-**Miscellaneous:** Lots of minor code fixes (no bugs), mostly style.
+**Miscellaneous:** Lots of minor code fixes (no bugs), mostly style. One new test.
 
 **Release 2.0.1; Oct 25, 2026**<br>
 1. The previous `SI.Text_IO.Get` operation with parameter `Width/= 0` was not very plausible.
