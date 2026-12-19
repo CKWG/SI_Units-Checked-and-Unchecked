@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2003, 2006, 2020 Christoph Karl Walter Grein
+-- Copyright (C) 2002, 2003, 2006, 2020, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,9 +23,8 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Author's homepage and email address:
---   http://www.christ-usch-grein.homepage.t-online.de/
---   Christ-Usch.Grein@T-Online.de
+-- Author's  email address:
+--   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
 with Rational_Arithmetics;
@@ -38,8 +37,8 @@ procedure Test_Rational_Arithmetics is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   3.2
-  -- Date      3 July 2020
+  -- Version   3.3
+  -- Date      18 December 2026
   --====================================================================
   --
   --====================================================================
@@ -51,6 +50,7 @@ procedure Test_Rational_Arithmetics is
   --  C.G.    3.0  26.02.2003 Last work-arounds removed for 3.16a
   --  C.G.    3.1  15.02.2006 Added Rational = Whole
   --  C.G.    3.2  03.07.2020 Take care of GNAT optimization level -O3
+  --  C.G.    3.3  18.12.2026 Improve test Reduction: all 4 +- cases
   --====================================================================
 
   R: Rational;
@@ -111,6 +111,21 @@ begin
   R := (3*37)/(5*37);
   Assert (Condition         => R = 3/5,
           Message           => "(3*37)/(5*37) = 3/5",
+          Only_Report_Error => False);
+
+  R := (-3*37)/(5*37);
+  Assert (Condition         => R = -3/5,
+          Message           => "(-3*37)/(5*37) = -3/5",
+          Only_Report_Error => False);
+
+  R := (3*37)/(-5*37);
+  Assert (Condition         => R = -3/5,
+          Message           => "(3*37)/(-5*37) = -3/5",
+          Only_Report_Error => False);
+
+  R := (-3*37)/(-5*37);
+  Assert (Condition         => R = 3/5,
+          Message           => "(-3*37)/(-5*37) = 3/5",
           Only_Report_Error => False);
 
   -----------------------------------------------------------------------
