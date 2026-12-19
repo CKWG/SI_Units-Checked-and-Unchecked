@@ -33,8 +33,8 @@ package body Rational_Arithmetics is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   4.1
-  -- Date      18 November 2026
+  -- Version   4.2
+  -- Date      18 December 2026
   --====================================================================
   -- Because we've made some operators abstract, we've to use some type
   -- conversions to obtain the needed operations. They will not produce
@@ -53,6 +53,7 @@ package body Rational_Arithmetics is
   --  C.G.    3.0  27.02.2006 pragma Pure: Put Image and Value in child
   --  C.G.    4.0  16.10.2025 'Image and Value again here
   --  C.G.    4.1  18.11.2026 Removed impossible condition (Denom = 0)
+  --  C.G.    4.2  18.12.2026 Bug fix Whole/Rational; GCD use abs
   --====================================================================
 
   function Value (X: String) return Rational renames Unformatted_IO.Value;
@@ -63,8 +64,8 @@ package body Rational_Arithmetics is
   end Image;
 
   function GCD (Left, Right: Whole) return Integer is
-    L: Whole := Left;
-    R: Whole := Right;
+    L: Whole := abs Left;
+    R: Whole := abs Right;
   begin
     while R /= 0 loop
       L := L mod R;
@@ -315,10 +316,14 @@ package body Rational_Arithmetics is
   end "*";
 
   function "/" (Left: Whole; Right: Rational) return Rational is
-    R: constant Rational := (Left * Right.Denominator,
-                             Right.Numerator);
+    R: constant Rational := abs Right;
+    L:          Whole    :=     Left ;
   begin
-    return Reduce (R);
+    if Right.Numerator < 0 then
+      L := Whole (-Integer (L));
+    end if;
+    return Reduce ((L * R.Denominator,
+                        R.Numerator  ));
   end "/";
 
   function "/" (Left: Rational; Right: Whole) return Rational is
