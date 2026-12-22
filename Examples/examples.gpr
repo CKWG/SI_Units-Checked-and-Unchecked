@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
 -- Copyright (C) 2003, 2005, 2007, 2009, 2018, 2020, 2025, 2026
--- Christoph Karl Walter Grein
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -27,8 +27,8 @@ project Examples is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   6.7
-  -- Date      24 October 2026
+  -- Version   6.8
+  -- Date      21 December 2026
   --====================================================================
   --
   --====================================================================
@@ -51,6 +51,7 @@ project Examples is
   --  C.G.    6.5  28.04.2026 Precision new
   --  C.G.    6.6  03.05.2026 Big_Bang new
   --  C.G.    6.7  24.10.2026 Project files consolidated
+  --  C.G.    6.8  21.12.2026 Natural_Constants_Consistency new
   --====================================================================
 
   for Object_Dir use "GnatLib";
@@ -60,6 +61,7 @@ project Examples is
                 "decompose_rotation",
                 "higgs",
                 "matrix_inversion",
+                "natural_constants_consistency",
                 "physical_computations",
                 "polar_vectors",
                 "precision",
