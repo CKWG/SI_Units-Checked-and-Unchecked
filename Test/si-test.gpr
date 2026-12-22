@@ -28,8 +28,8 @@ project SI.Test is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   7.6
-  -- Date      13 December 2026
+  -- Version   7.7
+  -- Date      22 December 2026
   --====================================================================
   --
   --====================================================================
@@ -67,6 +67,8 @@ project SI.Test is
   --  C.G.    7.5  24.10.2026 -O2 (-O3: provokes problems with -gnatn
   --                          (inlining) and instantiations)
   --  C.G.    7.6  13.12.2026 Test_SI_Float_vs_Dimensionless new
+  --  C.G.    7.7  22.12.2026 Claude: Comma corrected in Main list,
+  --                          added Big_Bang
   --====================================================================
 
   for Object_Dir use "GnatLib";
@@ -88,11 +90,12 @@ project SI.Test is
                 "test_si_text_io_strings",
                 "test_si_text_io_get",
                 "test_si_text_io_table",
-                "test_si_text_io_put"
+                "test_si_text_io_put",
                 "test_si_float_vs_dimensionless");
   for Exec_Dir use ".";
 
-  for Source_Dirs use (".", "../Instantiations/", "../Instantiations/" & SI.Safety);
+  for Source_Dirs use (".", "../Instantiations/", "../Instantiations/" & SI.Safety,
+                       "../Instantiations/Big_Bang");
 
   package Compiler renames SI.Compiler;
 

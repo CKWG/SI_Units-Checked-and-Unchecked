@@ -1,6 +1,7 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2005, 2018, 2020, 2025 Christoph Karl Walter Grein
+-- Copyright (C) 2002, 2005, 2018, 2020, 2025, 2026
+--               Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -27,6 +28,8 @@
 --   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
 
+with Ada.Numerics.Discrete_Random;
+
 with SI.Poly;
 use  SI.Poly, SI;
 
@@ -37,8 +40,8 @@ procedure Test_SI_Poly is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   5.0
-  -- Date      16 October 2025
+  -- Version   5.1
+  -- Date      22 December 2026
   --====================================================================
   -- Test polynomials, linear regression and interpolation.
   --====================================================================
@@ -51,16 +54,17 @@ procedure Test_SI_Poly is
   --  C.G.    3.0  26.08.2018 Unit strings
   --  C.G.    4.0  14.05.2020 Dimensions generic parameter
   --  C.G.    5.0  16.10.2025 'Image redefined
+  --  C.G.    5.1  22.12.2026 New steps for empty or wrong samples
   --====================================================================
 
 begin
 
   Test_Header (Title       => "Test Polynomial_Numerics",
-               Description => "Polynomes and linear regression and interpolation.");
+               Description => "Polynomials and linear regression and interpolation.");
 
   -----------------------------------------------------------------------
-  Test_Step (Title       => "Test polynomes",
-             Description => "A polynome of degree six is partly factored.");
+  Test_Step (Title       => "Test Polynomial",
+             Description => "A polynomial of degree six is partly factored.");
 
   declare
     Coeff: constant Coefficients := (3 => 6.0*"m/s**3", 4 => -5.0*"m/s**4", 5 => -2.0*"m/s**5", 6 => 1.0*"m/s**6");
@@ -82,16 +86,41 @@ begin
   end;
 
   -----------------------------------------------------------------------
-  Test_Step (Title       => "Test linear regression",
+  Test_Step (Title       => "Short Linear_Regression table",
+             Description => "A too short table raises Sample_Error.");
+
+  declare
+    Too_Short: constant Sample := (27 => (1.0*"Ml",  0.0*"h"));
+  begin
+    declare
+      Coeff: Coefficients renames Linear_Regression (Too_Short);
+    begin
+      Assert (Condition => False,
+              Message   => "Sample_Error expected",
+              Only_Report_Error => False);
+    end;
+  exception
+    when Sample_Error =>
+      Assert (Condition => True,
+              Message   => "Sample_Error expected",
+              Only_Report_Error => False);
+  end;
+
+  -----------------------------------------------------------------------
+  Test_Step (Title       => "Test Linear Regression",
              Description => "Take points from a linear function and check that it is reproduced.");
 
   declare
     SL: constant Straight_Line := (0 => 5.0*"m", 1 => -2.0*"m/s");
     function Line (T: Time) return Length is (Polynomial (SL, T));
-    S: Sample (1 .. 10);
+    subtype Index is Positive range 1 .. 10;
+    S: Sample (Index);  -- need not be monotonic, so scatter values
+    package Scatter is new Ada.Numerics.Discrete_Random (Index);
+    Gen: Scatter.Generator;
+    function On_Line (R: Float) return Pair is (R*"s", Line (R*"s"));
   begin
     for I in S'Range loop
-      S (I) := (Float (I)*"s", Line (Float (I)*"s"));
+      S (I) := On_Line (Float (Scatter.Random (Gen)));
     end loop;
     declare
       Coeff: Coefficients renames Linear_Regression (S);
@@ -103,8 +132,96 @@ begin
   end;
 
   -----------------------------------------------------------------------
+  Test_Step (Title       => "Undefined Interpolation_Table",
+             Description => "An undefined table raises Sample_Error.");
+
+  declare
+    Inter : Interpolation_Table (1);
+    Result: Item;
+  begin
+    Result := Linear_Interpolation (Inter, 1.0*"");
+    Assert (Condition => False,
+            Message   => "Sample_Error expected",
+            Only_Report_Error => False);
+  exception
+    when Sample_Error =>
+      Assert (Condition => True,
+              Message   => "Sample_Error expected",
+              Only_Report_Error => False);
+  end;
+
+  -----------------------------------------------------------------------
+  Test_Step (Title       => "Short Interpolation_Table",
+             Description => "A table with less than two pairs raises Sample_Error.");
+
+  declare
+    Too_Short: constant Sample := (27 => (1.0*"Ml",  0.0*"h"));
+  begin
+    declare
+      Inter : Interpolation_Table := Define (Too_Short);
+      Result: Item;
+    begin
+      Result := Linear_Interpolation (Inter, 0.0*"ML");
+      Assert (Condition => False,
+              Message   => "Sample_Error expected",
+              Only_Report_Error => False);
+    end;
+  exception
+    when Sample_Error =>
+      Assert (Condition => True,
+              Message   => "Sample_Error expected",
+              Only_Report_Error => False);
+  end;
+
+  -----------------------------------------------------------------------
+  Test_Step (Title       => "Nonmonotonic Interpolation_Table",
+             Description => "Table must raise Sample_Error.");
+
+  declare
+    Trough: constant Sample := (( 1.0*"s",  0.0*"m"  ),
+                                (-2.0*"s",  1.0*"hm" ),
+                                (-1.5*"s", -7.0*"dam"));
+  begin
+    declare
+      Inter : Interpolation_Table := Define (Trough);
+      Result: Item;
+    begin
+      Result := Linear_Interpolation (Inter, 0.0*"Ml");  -- wrong unit is irrelevant
+      Assert (Condition => False,
+              Message   => "Trough: Sample_Error expected",
+              Only_Report_Error => False);
+    end;
+  exception
+    when Sample_Error =>
+      Assert (Condition => True,
+              Message   => "Trough: Sample_Error expected",
+              Only_Report_Error => False);
+  end;
+
+  declare
+    Knoll: constant Sample := (( 1.0*"s",  0.0*"m"  ),
+                               ( 5.0*"s",  1.0*"hm" ),
+                               (-1.0*"s", -7.0*"dam"));
+  begin
+    declare
+      Inter : Interpolation_Table := Define (Knoll);
+      Result: Item;
+    begin
+      Result := Linear_Interpolation (Inter, 0.0*"ML");  -- wrong unit is irrelevant
+      Assert (Condition => False,
+              Message   => "Knoll: Sample_Error expected",
+              Only_Report_Error => False);
+    end;
+  exception
+    when Sample_Error =>
+      Assert (Condition => True,
+              Message   => "Knoll: Sample_Error expected",
+              Only_Report_Error => False);
+  end;
+
+  -----------------------------------------------------------------------
   Test_Step (Title       => "Test linear interpolation",
-             Description => "");
+             Description => "Check that expected values are returned.");
 
   declare
     Given : constant Sample := (( 1.0*"s",  0.0*"m"),
