@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- Checked and Unchecked Computation with SI Units
--- Copyright (C) 2002, 2006, 2018, 2020 Christoph Karl Walter Grein
+-- Copyright (C) 2002, 2006, 2018, 2020, 2026 Christoph Karl Walter Grein
 --
 -- This program is free software; you can redistribute it and/or
 -- modify it under the terms of the GNU General Public License
@@ -23,11 +23,6 @@
 -- however invalidate any other reasons why the executable file might be
 -- covered by the GNU Public License.
 --
--- Source:
--- https://www.adaic.org/ada-resources/tools-libraries/
---   (see Christoph Grein's Essentials)
--- http://archive.adaic.com/tools/CKWG/Dimension/Dimension.html
---
 -- Author's email address:
 --   christ-usch.grein@t-online.de
 ------------------------------------------------------------------------------
@@ -37,8 +32,8 @@ package Generic_SI.Generic_Polynomials is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   5.0
-  -- Date      14 May 2020
+  -- Version   5.1
+  -- Date      22 December 2026
   --====================================================================
   -- Polynomial defines the function
   --    f(x) := sum (Coeff (i) * X**i)
@@ -58,7 +53,7 @@ package Generic_SI.Generic_Polynomials is
   -- Sample_Error is raised.
   -- Linear_Interpolation interpolates linearly for x within the Table
   -- range and extrapolates outside.
-  -- Table_Error is propagated if the table is undefined.
+  -- Sample_Error is propagated if the table is undefined.
   --====================================================================
   -- History
   -- Author Version   Date    Reason for change
@@ -69,6 +64,7 @@ package Generic_SI.Generic_Polynomials is
   --  C.G.    3.1  26.02.2006 pragma Pure
   --  C.G.    4.0  26.08.2018 Unit strings
   --  C.G.    5.0  14.05.2020 Dimensions generic parameter
+  --  C.G.    5.1  22.12.2026 Table_Error is undefined --> Sample_Error
   --====================================================================
 
   -- Polynomials

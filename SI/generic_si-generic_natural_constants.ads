@@ -34,10 +34,14 @@ package Generic_SI.Generic_Natural_Constants is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   4.4
-  -- Date      30 March 2026
+  -- Version   4.5
+  -- Date      21 December 2026
   --====================================================================
-  -- SI Redefinition became effective on May 20, 2019.
+  -- All data from:
+  -- 2022 CODATA: The NIST Reference on Constants, Units, and
+  --              Uncertainty. NIST. May 2024.
+  -- https://physics.nist.gov/cuu/pdf/wallet_2022.pdf
+  --
   -- Didn't find a better abbreviation for e_e, normally named just e.
   -- e_e stands for e(elementary).
   -- Change values, if necessary, to the newest measured values.
@@ -60,6 +64,7 @@ package Generic_SI.Generic_Natural_Constants is
   --  C.G.    4.2  27.02.2026 Digits 18 is needed for precision
   --  C.G.    4.3  14.03.2026 Better unit H/m for Mu_0
   --  C.G.    4.4  30.03.2026 Updated value Gravity (Wikipedia)
+  --  C.G.    4.5  21.12.2026 CODATA 2022: Updated values; more values
   --====================================================================
 
   -- Speed of Light in Vacuum
@@ -72,16 +77,19 @@ package Generic_SI.Generic_Natural_Constants is
   Elementary_Charge: constant Charge := 1.602_176_634E-19*"C";  -- exact (by definition)
   e_e: Charge renames Elementary_Charge;
 
-  Electron_Mass: constant Mass := 9.109_382_6E-31 *"kg";
-  Proton_Mass  : constant Mass := 1.672_621_71E-27*"kg";
+  Electron_Mass: constant Mass := 9.109_383_713_9E-31*"kg";
+  Proton_Mass  : constant Mass := 1.672_621_925_95E-27*"kg";
+  Dalton       : constant Mass := 1.660_539_068_92E-27*"kg";  -- u = m(C12)/12
 
   m_e: Mass renames Electron_Mass;
   m_p: Mass renames Proton_Mass;
 
+  Ratio_mp_me: constant Item := m_p / m_e;  -- 1_836.152_673_426
+
   -- Permittivity and Permeability of Vacuum: c = 1/Sqrt(Eps_0*Mu_0)
 
-  Mu_0 : constant Item := 4.0E-7*Pi*"H/m";  -- exact; 1.256_637_062E-06 H/m
-  Eps_0: constant Item := 1.0/(Mu_0*c**2);  -- exact; 8.854_187_817E-12 F/m
+  Mu_0 : constant Item := 4.0E-7*Pi*"H/m";  -- exact; 1.256_637_061_27E-06 H/m
+  Eps_0: constant Item := 1.0/(Mu_0*c**2);  -- exact; 8.854_187_818_8E-12 F/m
 
   -- Quantum Mechanics
 
@@ -89,7 +97,7 @@ package Generic_SI.Generic_Natural_Constants is
   h     :          Item renames Planck;
   h_bar : constant Item := h / (2.0*Pi);
 
-  Alpha: constant Dimensionless := e_e**2/(2.0*Eps_0*h*c);  -- 1/137.035_999_177
+  Alpha: constant Dimensionless := e_e**2/(2.0*Eps_0*h*c);  -- 1/137.035_999_177 = 7.297_352_564_3E-3
 
   -- Thermodynamics
 
@@ -99,15 +107,23 @@ package Generic_SI.Generic_Natural_Constants is
   k_B: Item renames Boltzmann;
   N_A: Item renames Avogadro;
 
-  Gas_Constant: constant Item := N_A * k_B;  -- exact; 8.314 J/(mol*K)
+  Gas_Constant: constant Item := N_A * k_B;  -- exact; 8.314_462_618 J/(mol*K)
 
   -- Black body radiation
 
   Stefan_Boltzmann: constant Item := (2.0*Pi**5/15.0)*(k_B/h)**3*(k_B/c**2);  -- careful with underflow
-  Sigma           :          Item renames Stefan_Boltzmann;  -- exact; 5.670E-8*W/(m**2*K**4)
+  Sigma           :          Item renames Stefan_Boltzmann;  -- exact; 5.670_374_419E-8*W/(m**2*K**4)
 
   -- Gravity
 
   Gravity: constant Item := 6.674_30E-11*"m**3/(kg*s**2)";
+
+  -- Cs 133 hyperfine transition frequency
+
+  Cs_Delta_Freq: constant Item := 9.192_631_770E+9*"Hz";
+
+  -- Luminosity
+
+  K_cd: constant Item := 683.0*"lm/W";  -- exact (by definition)
 
 end Generic_SI.Generic_Natural_Constants;

@@ -38,8 +38,8 @@ package Generic_SI.Generic_Vector_Space is
 
   --====================================================================
   -- Author    Christoph Grein
-  -- Version   8.2
-  -- Date      23 November 2026
+  -- Version   8.3
+  -- Date      20 December 2026
   --====================================================================
   -- This is not a linear algebraics package. All elements of a vector
   -- and a matrix must have the same dimension lest Unit_Error be
@@ -92,6 +92,7 @@ package Generic_SI.Generic_Vector_Space is
   --  C.G.    8.2  23.11.2026 Work-around for Bugzilla 122161 removed
   --                          (uno not directly visible); remnant of
   --                          [T520-013 public] and [T526-002 public]
+  --  C.G.    8.3  20.12.2026 Claude: wrong precondition on Set (Matrix)
   --====================================================================
 
   package Real_Arrays renames Instance;  -- make name visible for clients
@@ -200,7 +201,7 @@ package Generic_SI.Generic_Vector_Space is
                                                                     Same_Dimension (M23, M31) and Same_Dimension (M31, M32) and Same_Dimension (M32, M33)) or else raise Unit_Error;
 
   function  Get (M:        Matrix; A, B:    Axis) return Item;
-  procedure Set (M: in out Matrix; A, B: in Axis; To: in Item) with Pre => not Same_Dimension (Get (M, A, B), To) or else raise Unit_Error;
+  procedure Set (M: in out Matrix; A, B: in Axis; To: in Item) with Pre => Same_Dimension (Get (M, A, B), To) or else raise Unit_Error;
 
   -- Vector algebra
 
