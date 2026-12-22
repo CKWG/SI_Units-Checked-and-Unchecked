@@ -22,6 +22,7 @@
       5.1  18.04.2025  Preconditions
       5.2  23.10.2025  Real_Arrays renamed inside package
       5.3  25.09.2026  Correct HTML errors
+      5.4  20.12.2026  Claude: wrong precondition on Set (Matrix)
 //-->
 </head>
 
@@ -167,7 +168,7 @@ indirectly via dimensionless prototypes is used.</p>
                                                                     Same_Dimension (M23, M31) <b>and</b> Same_Dimension (M31, M32) <b>and</b> Same_Dimension (M32, M33)) <b>or else raise</b> Unit_Error;
 
   <b>function  </b>Get (M:        Matrix; A, B:    Axis) <b>return </b>Item;
-  <b>procedure </b>Set (M: <b>in out </b>Matrix; A, B: <b>in </b>Axis; To: <b>in </b>Item) <b>with</b> Pre =&gt; <b>not</b> Same_Dimension (Get (M, A, B), To) <b>or else raise</b> Unit_Error;
+  <b>procedure </b>Set (M: <b>in out </b>Matrix; A, B: <b>in </b>Axis; To: <b>in </b>Item) <b>with</b> Pre =&gt; Same_Dimension (Get (M, A, B), To) <b>or else raise</b> Unit_Error;
 
   <i>-- Vector algebra
 

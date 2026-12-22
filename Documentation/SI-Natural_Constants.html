@@ -21,6 +21,7 @@
                        in accordance with CODATA; digits 18 is needed for enough precision
       4.3  14.03.2026  Better unit H/m for Mu_0
       4.4  30.03.2026  Updated value Gravity (Wikipedia)
+      4.5  21.12.2026  CODATA 2022: Updated values; more values
 //-->
 </head>
 
@@ -34,11 +35,8 @@ Most of the constants change their values with increasing measurement accuracy
 (except for the very basic ones).
 Just take the latest values.</p>
 
-<p><a href="https://www.nist.gov/si-redefinition">SI Redefinition</a> was fixed
-on November 16, 2018, in Versailles; however, the new definition became effective
-only on May 20, 2019: <a href="http://www.worldmetrologyday.org/">World Metrology Day</a>.
-As of this date, six SI base units are now defined via fixed natural constants
-(only the Candela has not been redefined).</p>
+<p>All data are from <a href="https://physics.nist.gov/cuu/pdf/wallet_2022.pdf">
+2022 CODATA: The NIST Reference on Constants, Units, and Uncertainty. NIST. May 2024</a>.</p>
 
 <p>More information on the definition of the
 <a href="https://physics.nist.gov/cuu/Units/units.html">seven base units</a>
@@ -54,13 +52,8 @@ is to be found here:</p>
 <li><a href="https://www.npl.co.uk/si-units/candela">Candela</a></li>
 </ul>
 
-<p>The numeric values of the newly fixed natural constants are from the
-<span style="background-color: #FFFF00">CODATA 2017 special adjustment</span>.
-They were calculated from data available before the 1st of July 2017.
-See <a href="https://arxiv.org/ftp/arxiv/papers/1512/1512.03668.pdf">ArXiv</a>,
-Table 1.</p>
-
-<p>Attention: For enough precision, <span style="background-color: #FA4532">digits 18</span> is needed!</p>
+<p>Attention: Use at least digits 15 for approximate precision; best
+is <span style="background-color: #FD4532">digits 18</span>!</p>
 
 <h3 align="left">Specification</h3>
 
@@ -78,11 +71,14 @@ package </b>Generic_<a href="SI.html">SI</a>.Generic_Natural_Constants <b>is</b>
   <span style="background-color: #cceeff">Elementary_Charge: <b>constant </b>Charge := 1.602_176_634E-19*&quot;C&quot;;  <i>-- exact (by definition)</i></span>
   e_e: Charge <b>renames </b>Elementary_Charge;
 
-  Electron_Mass: <b>constant </b>Mass := 9.109_382_6E-31 *&quot;kg&quot;;
-  Proton_Mass  : <b>constant </b>Mass := 1.672_621_71E-27*&quot;kg&quot;;
+  Electron_Mass: <b>constant </b>Mass := 9.109_383_713_9E-31 *&quot;kg&quot;;
+  Proton_Mass  : <b>constant </b>Mass := 1.672_621_925_95E-27*&quot;kg&quot;;
+  Dalton       : <b>constant </b>Mass := 1.660_539_068_92E-27*&quot;kg&quot;;  <i>-- u = m(C12)/12</i>
 
   m_e: Mass <b>renames </b>Electron_Mass;
   m_p: Mass <b>renames </b>Proton_Mass;
+
+  Ratio_mp_me: <b>constant</b> Item := m_p / m_e;  <i>-- 1_836.152_673_426</i>
 
   -- <i>Permittivity and Permeability of Vacuum: c = 1/Sqrt(Eps_0*Mu_0)</i>
 
@@ -95,7 +91,7 @@ package </b>Generic_<a href="SI.html">SI</a>.Generic_Natural_Constants <b>is</b>
   h     :          Item <b>renames </b>Planck;
   h_bar : <b>constant </b>Item := h / <b>(</b>2.0*Pi<b>)</b>;
 
-  Alpha: <b>constant </b>Item := e_e**2/<b>(</b>2.0*Eps_0*h*c<b>)</b>;  <i>-- exact; 1/137.035_999_177</i>
+  Alpha: <b>constant </b>Item := e_e**2/<b>(</b>2.0*Eps_0*h*c<b>)</b>;  <i>-- exact; 1/137.035_999_177 = 7.297_352_564_3E-3</i>
 
   -- <i>Thermodynamics</i>
 
@@ -105,16 +101,24 @@ package </b>Generic_<a href="SI.html">SI</a>.Generic_Natural_Constants <b>is</b>
   k_B: Item <b>renames </b>Boltzmann;
   N_A: Item <b>renames </b>Avogadro;
 
-  Gas_Constant: <b>constant</b> Item := N_A * k_B;  -- <i>exact; 8.314 J/(mol*K)</i>
+  Gas_Constant: <b>constant</b> Item := N_A * k_B;  -- <i>exact; 8.314_462_618 J/(mol*K)</i>
 
   -- <i>Black body radiation</i>
 
   Stefan_Boltzmann: <b>constant</b> Item := (2.0*Pi**5/15.0)*(k_B/h)**3*(k_B/c**2);  -- <i>careful with underflow</i>
-  Sigma           :          Item <b>renames</b> Stefan_Boltzmann;  -- <i>exact; 5.670E-8*W/(m**2*K**4)</i>
+  Sigma           :          Item <b>renames</b> Stefan_Boltzmann;  -- <i>exact; 5.670_374_419E-8*W/(m**2*K**4)</i>
 
   -- <i>Gravity</i>
 
   Gravity: <b>constant </b>Item := 6.674_30E-11*&quot;m**3/(kg*s**2)&quot;;
+
+  <i>-- Cs 133 hyperfine transition frequency</i>
+
+  Cs_Delta_Freq: <b>constant</b> Item := 9.192_631_770E+9*&quot;Hz&quot;;
+
+  <i>-- Luminosity</i>
+
+  <span style="background-color: #cceeff">K_cd: <b>constant</b> Item := 683.0*&quot;lm/W&quot;;  <i>-- exact (by definition)</i></span>
 
 <b>end </b>Generic_SI.Generic_Natural_Constants;</pre>
 
